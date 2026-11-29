@@ -1,0 +1,34 @@
+{
+  "extends": "../_template/shared/tsconfig.base.json",
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"],
+      // the repository root, so paths outside the package start from one fixed point instead of counting `../`
+      "@root/*": ["../../*"],
+      // the package by its own name, as its README examples import it, resolved to source like the `exports` in package.json
+      "@practic/passkey": ["./src/components/passkey/index.ts"],
+      "@practic/passkey/demo": ["./src/components/demo/index.ts"],
+      "@practic/passkey/ui": ["./src/components/passkey-ui/index.ts"],
+      "@practic/passkey/adapters/fetch": ["./src/adapters/fetch.ts"],
+      "@practic/passkey/adapters/node": ["./src/adapters/node.ts"],
+      "@practic/passkey/channels": ["./src/channels/index.ts"],
+      "@practic/passkey/channels/console": ["./src/channels/console.ts"],
+      "@practic/passkey/channels/outbox": ["./src/channels/outbox.ts"],
+      "@practic/passkey/limiters": ["./src/limiters/index.ts"],
+      "@practic/passkey/limiters/memory": ["./src/limiters/memory.ts"],
+      "@practic/passkey/limiters/storage": ["./src/limiters/storage.ts"],
+      "@practic/passkey/protocol": ["./src/protocol/index.ts"],
+      "@practic/passkey/server": ["./src/server/index.ts"],
+      "@practic/passkey/storage": ["./src/storage/index.ts"],
+      "@practic/passkey/storage/contract": ["./src/storage/contract.ts"],
+      "@practic/passkey/storage/filesystem": ["./src/storage/filesystem.ts"],
+      "@practic/passkey/storage/json-document": ["./src/storage/json-document.ts"],
+      "@practic/passkey/storage/memory": ["./src/storage/memory.ts"],
+      "@practic/passkey/translations": ["./src/translations/index.ts"]
+    }
+  },
+
+  // `**/*` skips dot folders, so the verification scripts in `.agents` are named to be type-checked and linted too
+  "include": ["**/*", ".agents/**/*"],
+  "exclude": ["dist", "docs", "out", "node_modules"]
+}

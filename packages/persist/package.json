@@ -1,0 +1,88 @@
+{
+  "name": "@practic/persist",
+  "description": "Persisted React state in one render prop, kept in localStorage or IndexedDB, over a dependency-free contract any persistence layer shares.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "Felipe Penno",
+  "type": "module",
+  "keywords": [
+    "react",
+    "persist",
+    "state",
+    "localstorage",
+    "indexeddb",
+    "zustand",
+    "render-props"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fpenno/practic-components.git",
+    "directory": "packages/persist"
+  },
+  "homepage": "https://coolmantis.app/practic/persist",
+  "bugs": {
+    "url": "https://github.com/fpenno/practic-components/issues"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/components/persist/index.d.ts",
+      "import": "./dist/persist.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "dev": "bun --watch dev.ts",
+    "build": "bun run build.ts",
+    "build:docs": "typedoc",
+    "build:site": "vite build",
+    "check-types": "tsc --noEmit",
+    "view:docs": "vite preview --outDir ../docs",
+    "view:site": "vite preview",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "prepack": "bun run build",
+    "test": "bun test src",
+    "check:browser:1": "bun ../../tools/browser-verification/scripts/checks-run.ts",
+    "check:docs": "typedoc --treatWarningsAsErrors",
+    "check:release": "RELEASE_BUILT=1 bun ../../tools/verify-release/scripts/release.ts"
+  },
+  "dependencies": {
+    "idb-keyval": "^6.3.0",
+    "zustand": "^5.1.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@eslint-react/eslint-plugin": "catalog:",
+    "@eslint/js": "catalog:",
+    "@tailwindcss/vite": "catalog:",
+    "@types/bun": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "eslint": "catalog:",
+    "eslint-plugin-react-hooks": "catalog:",
+    "fast-check": "catalog:",
+    "jiti": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "tailwindcss": "catalog:",
+    "typedoc": "catalog:",
+    "typescript": "catalog:",
+    "typescript-eslint": "catalog:",
+    "unplugin-dts": "catalog:",
+    "vite": "catalog:"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "Preserve",
+    "moduleResolution": "bundler",
+    "types": ["bun"],
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    // scripts under tools/ import each other with their `.ts` extension, as Bun runs them
+    "allowImportingTsExtensions": true,
+
+    "paths": {
+      // the repository root, matching the `@root/*` every package declares
+      "@root/*": ["./*"]
+    }
+  },
+  "include": ["turbo/generators/**/*.ts", "script-*.ts", "tools/**/*.ts"]
+}

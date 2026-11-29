@@ -1,0 +1,11 @@
+{
+    "files.associations": {
+        "*.css": "tailwindcss",
+        "turbo.json": "jsonc",
+        "typedoc*.json": "jsonc"
+    },
+    "json.schemaDownload.trustedDomains": {
+        "https://typedoc.org": true,
+        "https://*.turborepo.dev": true
+    }
+}

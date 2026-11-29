@@ -1,0 +1,18 @@
+@import 'tailwindcss' source('.');
+
+/* `dark:` follows the mode `useTheme` applies to <html>, not only the system preference */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    /* follows the system until `useTheme` applies the chosen mode */
+    color-scheme: light dark;
+    background-color: light-dark(var(--color-slate-100), #242424);
+    color: light-dark(var(--color-slate-800), rgb(255 255 255 / 0.87));
+    @apply font-sans text-[15px] accent-blue-600 scroll-smooth;
+  }
+
+  body {
+    @apply grid min-h-screen relative p-0 m-0;
+  }
+}

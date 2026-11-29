@@ -1,0 +1,138 @@
+{
+  "name": "@practic/bui",
+  "description": "Themeable Base UI for React: a stable class on every part, themes as plain CSS files, ready-made widgets, app chrome, and pluggable persistence.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "Felipe Penno",
+  "type": "module",
+  "keywords": [
+    "base-ui",
+    "react",
+    "theme",
+    "themes",
+    "css",
+    "components",
+    "design-system",
+    "headless"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fpenno/practic-components.git",
+    "directory": "packages/bui"
+  },
+  "homepage": "https://coolmantis.app/practic/bui",
+  "bugs": {
+    "url": "https://github.com/fpenno/practic-components/issues"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/components/base-ui/index.d.ts",
+      "import": "./dist/base-ui/index.js"
+    },
+    "./app": {
+      "types": "./dist/components/app/index.d.ts",
+      "import": "./dist/app.js"
+    },
+    "./assets/*": "./dist/assets/*",
+    "./demo": {
+      "types": "./dist/components/demo/index.d.ts",
+      "import": "./dist/demo.js"
+    },
+    "./lib": {
+      "types": "./dist/lib/index.d.ts",
+      "import": "./dist/lib/index.js"
+    },
+    "./package.json": "./package.json",
+    "./persist": {
+      "types": "./dist/components/persist/index.d.ts",
+      "import": "./dist/persist.js"
+    },
+    "./showcase": {
+      "types": "./dist/components/demo/showcase.d.ts",
+      "import": "./dist/showcase.js"
+    },
+    "./tailwind": {
+      "types": "./dist/lib/tailwind-compile.d.ts",
+      "import": "./dist/tailwind.js"
+    },
+    "./themes/*": "./dist/base-ui/themes/*",
+    "./widgets": {
+      "types": "./dist/widgets/index.d.ts",
+      "import": "./dist/widgets/index.js"
+    },
+    "./widgets/css": {
+      "types": "./dist/widgets/css/index.d.ts",
+      "import": "./dist/widgets/css/index.js"
+    }
+  },
+  "scripts": {
+    "dev": "bun --watch dev.ts",
+    "build": "bun run build.ts",
+    "build:docs": "typedoc",
+    "build:site": "vite build",
+    "check-types": "tsc --noEmit",
+    "check:themes": "bun check-themes.ts",
+    "view:docs": "vite preview --outDir ../docs",
+    "view:site": "vite preview",
+    "lint": "eslint . && bun run check:themes",
+    "lint:fix": "eslint . --fix",
+    "prepack": "bun run build",
+    "test": "bun test src",
+    "check:browser:1": "SHARD=1/2 bun ../../tools/browser-verification/scripts/checks-run.ts",
+    "check:browser:2": "SHARD=2/2 bun ../../tools/browser-verification/scripts/checks-run.ts",
+    "check:docs": "typedoc --treatWarningsAsErrors",
+    "check:release": "RELEASE_BUILT=1 bun ../../tools/verify-release/scripts/release.ts"
+  },
+  "dependencies": {
+    "@practic/persist": "workspace:^",
+    "@webref/css": "^8.8.0",
+    "clsx": "^2.1.1",
+    "css-tree": "^3.2.1",
+    "react-markdown": "catalog:",
+    "react-syntax-highlighter": "^16.1.2",
+    "remark-gfm": "^4.0.1",
+    "tailwind-merge": "^3.7.1"
+  },
+  "peerDependencies": {
+    "@base-ui/react": "^1.9.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@base-ui/react": "catalog:",
+    "@eslint-react/eslint-plugin": "catalog:",
+    "@eslint/js": "catalog:",
+    "@tailwindcss/vite": "catalog:",
+    "@types/bun": "catalog:",
+    "@types/css-tree": "^3.2.0",
+    "@types/hast": "3.0.5",
+    "@types/mdast": "4.0.4",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@types/react-syntax-highlighter": "^15.5.13",
+    "@vitejs/plugin-react": "catalog:",
+    "eslint": "catalog:",
+    "eslint-plugin-react-hooks": "catalog:",
+    "jiti": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "tailwindcss": "catalog:",
+    "typedoc": "catalog:",
+    "typescript": "catalog:",
+    "typescript-eslint": "catalog:",
+    "unplugin-dts": "catalog:",
+    "vite": "catalog:"
+  },
+  "peerDependenciesMeta": {
+    "tailwindcss": {
+      "optional": true
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "state": {
+    "values": {
+      "generations": {
+        "$persistFormat": 1,
+        "value": {
+          "activeId": "1500-20",
+          "generations": [
+            { "id": "200-30", "count": 200, "distance": 30, "label": "Default graph", "geometry": "sphere" },
+            { "id": "1500-20", "count": 1500, "distance": 20, "label": "Dense", "geometry": "box" }
+          ]
+        }
+      },
+      "forceGraph": {
+        "$persistFormat": 1,
+        "value": {
+          "nodes": [
+            { "id": "node#a", "x": 1, "y": 2, "z": 3, "label": "Ada" },
+            { "id": "node#b", "x": -4, "y": 5.5, "z": 0 }
+          ],
+          "links": [
+            { "id": "link#ab", "source": { "id": "node#a", "x": 1, "y": 2, "z": 3 }, "target": { "id": "node#b", "x": -4, "y": 5.5, "z": 0 } }
+          ]
+        }
+      },
+      "forceGraphView": {
+        "$persistFormat": 1,
+        "value": { "position": [0, 0, 20], "target": [1, 2, 3], "camera": "orthographic", "fov": 50, "zoom": 2 }
+      },
+      "nodesGraphRegistry": {
+        "$persistFormat": 1,
+        "value": {
+          "activeId": "team",
+          "graphs": [
+            { "id": "berlin-u-bahn", "label": "Berlin U-Bahn" },
+            { "id": "team", "label": "Team" }
+          ]
+        }
+      },
+      "nodesGraph": {
+        "$persistFormat": 1,
+        "value": {
+          "nodes": [
+            { "id": "node#a", "x": 10, "y": 20, "label": "Start", "color": "#ff8800" },
+            { "id": "node#b", "x": 30, "y": -5 }
+          ],
+          "links": [{ "id": "link#ab", "source": "node#a", "target": "node#b", "curve": "cubic", "animation": "flow", "color": "#336699" }]
+        }
+      },
+      "nodesGraphSettings": { "$persistFormat": 1, "value": { "defaultCurve": "step", "defaultAnimation": "pulse", "defaultNodeColor": "#112233" } },
+      "nodesGraphView": { "$persistFormat": 1, "value": { "x": 12, "y": -8, "zoom": 1.5 } }
+    }
+  },
+  "version": 0
+}

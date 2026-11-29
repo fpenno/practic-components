@@ -1,0 +1,13 @@
+.agents/
+.claude
+.codex
+.vscode
+dist
+out
+node_modules
+
+# API Extractor writes these; reformatted, they would never match a fresh report
+packages/*/api/*.api.md
+
+# READMEs frozen at the first release of a major, kept exactly as they shipped
+packages/*/compat/

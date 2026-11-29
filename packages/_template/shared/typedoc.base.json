@@ -1,0 +1,16 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPointStrategy": "expand",
+  "skipErrorChecking": true,
+  "excludeExternals": true,
+  "externalSymbolLinkMappings": {
+    "@practic/bui": {
+      "persistEncodeValue": "https://github.com/fpenno/practic-components/tree/main/packages/bui#readme",
+      "persistDecodeValue": "https://github.com/fpenno/practic-components/tree/main/packages/bui#readme"
+    }
+  },
+  "customJs": "./typedoc-demo-link.js",
+  "includeVersion": true,
+  "sourceLinkTemplate": "https://github.com/fpenno/practic-components/blob/{gitRevision}/{path}#L{line}",
+  "theme": "default"
+}

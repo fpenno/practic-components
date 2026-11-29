@@ -1,0 +1,19 @@
+{
+  "extends": "../_template/shared/tsconfig.base.json",
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"],
+      // the repository root, so paths outside the package start from one fixed point instead of counting `../`
+      "@root/*": ["../../*"],
+      // the package by its own name, as its README examples import it, resolved to source like the `exports` in package.json
+      "@practic/force-directed": ["./src/components/force-graph/index.ts"],
+      "@practic/force-directed/demo": ["./src/components/demo/index.ts"],
+      "@practic/force-directed/html-in-canvas": ["./src/components/force-graph/html-in-canvas.tsx"],
+      "@practic/force-directed/layout": ["./src/layout/index.ts"]
+    }
+  },
+
+  // `**/*` skips dot folders, so the verification scripts in `.agents` are named to be type-checked and linted too
+  "include": ["**/*", ".agents/**/*"],
+  "exclude": ["dist", "docs", "out", "node_modules"]
+}

@@ -1,0 +1,98 @@
+{
+  "name": "@practic/bui-theme-editor",
+  "description": "Visual editor for @practic/bui themes: edit every rule beside live widgets, with tools for each kind of CSS value, and download the theme file.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "Felipe Penno",
+  "type": "module",
+  "keywords": [
+    "base-ui",
+    "react",
+    "theme-editor",
+    "css",
+    "themes",
+    "design-tokens",
+    "tailwind"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fpenno/practic-components.git",
+    "directory": "packages/bui-theme-editor"
+  },
+  "homepage": "https://coolmantis.app/practic/bui-theme-editor",
+  "bugs": {
+    "url": "https://github.com/fpenno/practic-components/issues"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/components/theme-editor/index.d.ts",
+      "import": "./dist/theme-editor.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    },
+    "./demo": {
+      "types": "./dist/components/demo/index.d.ts",
+      "import": "./dist/demo.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "dev": "bun --watch dev.ts",
+    "build": "bun run build.ts",
+    "build:docs": "typedoc",
+    "build:site": "vite build",
+    "check-types": "tsc --noEmit",
+    "test": "bun test src",
+    "view:docs": "vite preview --outDir ../docs",
+    "view:site": "vite preview",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "prepack": "bun run build",
+    "check:browser:1": "bun ../../tools/browser-verification/scripts/checks-run.ts",
+    "check:docs": "typedoc --treatWarningsAsErrors",
+    "check:release": "RELEASE_BUILT=1 bun ../../tools/verify-release/scripts/release.ts"
+  },
+  "dependencies": {
+    "@practic/persist": "workspace:^"
+  },
+  "peerDependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@practic/bui": "workspace:^",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@base-ui/react": "catalog:",
+    "@eslint-react/eslint-plugin": "catalog:",
+    "@eslint/js": "catalog:",
+    "@tailwindcss/vite": "catalog:",
+    "@types/bun": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "@practic/bui": "workspace:^",
+    "eslint": "catalog:",
+    "eslint-plugin-react-hooks": "catalog:",
+    "jiti": "catalog:",
+    "tailwindcss": "catalog:",
+    "typedoc": "catalog:",
+    "typescript": "catalog:",
+    "typescript-eslint": "catalog:",
+    "unplugin-dts": "catalog:",
+    "vite": "catalog:"
+  },
+  "peerDependenciesMeta": {
+    "tailwindcss": {
+      "optional": true
+    }
+  }
+}

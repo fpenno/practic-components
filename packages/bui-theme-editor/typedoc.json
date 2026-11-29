@@ -1,0 +1,8 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "extends": ["../_template/shared/typedoc.base.json"],
+  "entryPoints": ["src"],
+  "out": "docs",
+  "readme": "README.md",
+  "name": "Practic Base UI Theme Editor"
+}

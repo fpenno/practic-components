@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "collections": {
+    "settings": {
+      "app": {
+        "signup": "open",
+        "session": {
+          "lifetimeHours": 360,
+          "idleHours": 72
+        },
+        "limits": {
+          "codesPerAddress": {
+            "limit": 3,
+            "windowSeconds": 600
+          },
+          "requestsPerIp": {
+            "limit": 120,
+            "windowSeconds": 60
+          },
+          "failuresPerAddress": {
+            "limit": 10,
+            "windowSeconds": 900
+          },
+          "failuresPerIp": {
+            "limit": 30,
+            "windowSeconds": 900
+          }
+        },
+        "admins": ["@example.com"]
+      }
+    },
+    "accounts": {
+      "check-1794973123206@example.com": {
+        "address": "check-1794973123206@example.com",
+        "kind": "email",
+        "userId": "03bd0544-e234-4c62-8753-1643e2cde603",
+        "status": "active",
+        "createdVia": "signup",
+        "createdAt": "2026-11-18T03:38:48.591Z",
+        "displayName": "Check Name"
+      }
+    },
+    "credentials": {
+      "NG04Sw-IATHY1co0Bei36Eek0xFhmJ-nmgbAhBnLIqM": {
+        "id": "NG04Sw-IATHY1co0Bei36Eek0xFhmJ-nmgbAhBnLIqM",
+        "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE7tW6wPkKFv3NfYicQx1FHPepR0usQt4ynbl_jcomptCXilaOhAsUp58cZyiuAhdZTWrtoDDfCUyFyxmioljh-Q==",
+        "algorithm": "ES256",
+        "transports": ["internal"],
+        "address": "check-1794973123206@example.com",
+        "label": "My phone",
+        "authenticatorName": "Chromium Virtual Authenticator (browser dev tools)",
+        "synced": false,
+        "counter": 2,
+        "createdAt": "2026-11-18T03:38:51.566Z",
+        "lastUsedAt": "2026-11-18T03:38:57.113Z"
+      }
+    }
+  }
+}

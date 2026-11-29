@@ -1,0 +1,81 @@
+{
+  "$schema": "https://v2-11-13.turborepo.dev/schema.json",
+  "concurrency": "11",
+  "globalDependencies": [".node-version"],
+  "globalPassThroughEnv": [
+    "HTTP_PROXY",
+    "HTTPS_PROXY",
+    "NO_PROXY",
+    "http_proxy",
+    "https_proxy",
+    "no_proxy",
+    "NODE_EXTRA_CA_CERTS",
+    "SSL_CERT_FILE",
+    "SSL_CERT_DIR"
+  ],
+  "tasks": {
+    "dev": {
+      "dependsOn": ["^build"],
+      "persistent": true,
+      "cache": false,
+      "interruptible": true
+    },
+    "start": { "dependsOn": ["build"], "persistent": true, "cache": false },
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "src/**",
+        "build.ts",
+        "vite*.ts",
+        "tsconfig*.json",
+        "bun-env.d.ts",
+        "$TURBO_ROOT$/packages/_template/shared/**",
+        "!$TURBO_ROOT$/packages/_template/shared/typedoc*",
+        "!**/.DS_Store",
+        "!$TURBO_ROOT$/**/.DS_Store"
+      ],
+      "outputs": ["dist/**", ".next/**"],
+      "outputLogs": "new-only"
+    },
+    "build:docs": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "src/**",
+        "typedoc.json",
+        "tsconfig*.json",
+        "$TURBO_ROOT$/packages/_template/shared/**",
+        "!**/.DS_Store",
+        "!$TURBO_ROOT$/**/.DS_Store"
+      ],
+      "outputs": ["docs/**"],
+      "outputLogs": "new-only"
+    },
+    "build:site": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "src/**",
+        ".env*",
+        "README.md",
+        "typedoc.json",
+        "vite*.ts",
+        "tsconfig*.json",
+        "$TURBO_ROOT$/packages/_template/shared/**",
+        "!**/.DS_Store",
+        "!$TURBO_ROOT$/**/.DS_Store"
+      ],
+      "outputs": ["out/**"],
+      "outputLogs": "new-only"
+    },
+    "view:docs": {
+      "dependsOn": ["^build:docs"],
+      "inputs": ["docs/**", "!**/.DS_Store"],
+      "outputLogs": "new-only"
+    },
+    "view:site": {
+      "dependsOn": ["^build:site"],
+      "inputs": ["out/**", "!**/.DS_Store"],
+      "outputLogs": "new-only"
+    },
+    "server": { "dependsOn": ["^build", "build"], "outputs": [] }
+  }
+}

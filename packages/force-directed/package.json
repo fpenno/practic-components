@@ -1,0 +1,108 @@
+{
+  "name": "@practic/force-directed",
+  "description": "3D force-directed graphs and a 2D node editor for React Three Fiber, with settings panels, JSON import and export, and storage in IndexedDB.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "Felipe Penno",
+  "type": "module",
+  "keywords": [
+    "force-directed",
+    "graph",
+    "react-three-fiber",
+    "three.js",
+    "d3-force",
+    "network",
+    "node-editor",
+    "react"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fpenno/practic-components.git",
+    "directory": "packages/force-directed"
+  },
+  "homepage": "https://coolmantis.app/practic/force-directed",
+  "bugs": {
+    "url": "https://github.com/fpenno/practic-components/issues"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/components/force-graph/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./demo": {
+      "types": "./dist/components/demo/index.d.ts",
+      "import": "./dist/demo.js"
+    },
+    "./html-in-canvas": {
+      "types": "./dist/components/force-graph/html-in-canvas.d.ts",
+      "import": "./dist/html-in-canvas.js"
+    },
+    "./layout": {
+      "types": "./dist/layout/index.d.ts",
+      "import": "./dist/layout/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "dev": "bun --watch dev.ts",
+    "build": "bun run build.ts",
+    "build:docs": "typedoc",
+    "build:site": "vite build",
+    "check-types": "tsc --noEmit",
+    "view:docs": "vite preview --outDir ../docs",
+    "view:site": "vite preview",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "prepack": "bun run build",
+    "test": "bun test src",
+    "check:browser:1": "SHARD=1/3 bun ../../tools/browser-verification/scripts/checks-run.ts",
+    "check:browser:2": "SHARD=2/3 bun ../../tools/browser-verification/scripts/checks-run.ts",
+    "check:browser:3": "SHARD=3/3 bun ../../tools/browser-verification/scripts/checks-run.ts",
+    "check:docs": "typedoc --treatWarningsAsErrors",
+    "check:release": "RELEASE_BUILT=1 bun ../../tools/verify-release/scripts/release.ts"
+  },
+  "dependencies": {
+    "@use-gesture/react": "^10.3.1",
+    "@practic/bui": "workspace:^",
+    "d3-force-3d": "^3.0.6",
+    "nice-color-palettes": "^4.0.0",
+    "@practic/persist": "workspace:^",
+    "three-html-render": "^0.1.2",
+    "three-stdlib": "^2.36.1",
+    "uuid": "catalog:",
+    "@types/d3-force": "^3.0.10"
+  },
+  "peerDependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": ">=0.187.0"
+  },
+  "devDependencies": {
+    "@eslint-react/eslint-plugin": "catalog:",
+    "@eslint/js": "catalog:",
+    "@tailwindcss/vite": "catalog:",
+    "@types/bun": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@types/three": "^0.187.0",
+    "@types/uuid": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "eslint": "catalog:",
+    "eslint-plugin-react-hooks": "catalog:",
+    "jiti": "catalog:",
+    "tailwindcss": "catalog:",
+    "typedoc": "catalog:",
+    "typescript": "catalog:",
+    "typescript-eslint": "catalog:",
+    "unplugin-dts": "catalog:",
+    "vite": "catalog:"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "index": 39936,
+  "adapters-fetch": 33792,
+  "adapters-node": 1024,
+  "channels": 1024,
+  "channels-console": 1024,
+  "channels-outbox": 1024,
+  "limiters": 1024,
+  "limiters-memory": 1024,
+  "limiters-storage": 25600,
+  "protocol": 33792,
+  "server": 60416,
+  "storage": 1024,
+  "storage-contract": 2048,
+  "storage-filesystem": 30720,
+  "storage-json-document": 30720,
+  "storage-memory": 30720,
+  "translations": 3072,
+  "ui": 46080
+}

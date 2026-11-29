@@ -1,0 +1,19 @@
+{
+  "state": {
+    "values": {
+      "loaded": {
+        "rounded": { "css": ":root {\n  --radius: 0.75rem;\n}\n", "revision": 2 },
+        "brand": { "css": ".Button {\n  color: red;\n}\n", "revision": 1 }
+      },
+      "themeName": "rounded",
+      "edits": {
+        ":root": { "--radius": "0.5rem", "--accent": null },
+        ".Button:hover": null,
+        ".AccordionItem": { "border-bottom": "1px solid currentColor" }
+      },
+      "valueKinds": { ":root": { "--radius": "length", "--accent": "color" }, ".Button": { "transition": "transition" } },
+      "widget": "accordion"
+    }
+  },
+  "version": 0
+}

@@ -1,0 +1,92 @@
+{
+  "name": "@practic/tsconfig-builder",
+  "description": "Visual tsconfig.json editor built from the official schema and validated by TypeScript.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "Felipe Penno",
+  "type": "module",
+  "keywords": [
+    "tsconfig",
+    "typescript",
+    "tsconfig.json",
+    "editor",
+    "schema",
+    "react",
+    "builder"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fpenno/practic-components.git",
+    "directory": "packages/tsconfig-builder"
+  },
+  "homepage": "https://coolmantis.app/practic/tsconfig-builder",
+  "bugs": {
+    "url": "https://github.com/fpenno/practic-components/issues"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/components/tsconfig-builder/index.d.ts",
+      "import": "./dist/tsconfig-builder.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    },
+    "./demo": {
+      "types": "./dist/components/demo/index.d.ts",
+      "import": "./dist/demo.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "dev": "bun --watch dev.ts",
+    "build": "bun run build.ts",
+    "build:docs": "typedoc",
+    "build:site": "vite build",
+    "check-types": "tsc --noEmit",
+    "test": "bun test src",
+    "view:docs": "vite preview --outDir ../docs",
+    "view:site": "vite preview",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "prepack": "bun run build",
+    "check:browser:1": "bun ../../tools/browser-verification/scripts/checks-run.ts",
+    "check:docs": "typedoc --treatWarningsAsErrors",
+    "check:release": "RELEASE_BUILT=1 bun ../../tools/verify-release/scripts/release.ts"
+  },
+  "dependencies": {
+    "@practic/bui": "workspace:^",
+    "@practic/persist": "workspace:^",
+    "react-markdown": "catalog:",
+    "typescript": "catalog:",
+    "zod": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@eslint-react/eslint-plugin": "catalog:",
+    "@eslint/js": "catalog:",
+    "@tailwindcss/vite": "catalog:",
+    "@types/bun": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "eslint": "catalog:",
+    "eslint-plugin-react-hooks": "catalog:",
+    "fast-check": "catalog:",
+    "jiti": "catalog:",
+    "tailwindcss": "catalog:",
+    "typedoc": "catalog:",
+    "typescript-eslint": "catalog:",
+    "unplugin-dts": "catalog:",
+    "vite": "catalog:"
+  }
+}

@@ -1,0 +1,2194 @@
+:root {
+  --backdrop: rgb(0 0 0 / 0.4);
+  --border: color-mix(in srgb, currentColor 40%, transparent);
+  --control-size: 1rem;
+  --muted: color-mix(in srgb, currentColor 15%, transparent);
+  --radius: 0.25rem;
+  /* floating surfaces wear the app header's material (@practic/bui/app), and stay opaque where it is absent */
+  --surface: var(--app-chrome-surface, Canvas);
+  --surface-border: var(--app-chrome-border, var(--border));
+  --surface-blur: var(--app-chrome-blur, none);
+  --surface-text: CanvasText;
+  /* actions that destroy or end something; at least 4.5:1 on Canvas in each mode */
+  --danger: #b42318;
+  /* modal layers sit above the app chrome (`AppHeader` is at 40), so a dialog's backdrop dims the header too */
+  --layer-modal: 50;
+}
+:root.dark {
+  --danger: #f97066;
+}
+
+/* .AccordionRoot {} */
+/* .AccordionRoot[data-disabled] {} */
+/* .AccordionRoot[data-orientation] {} */
+/* .AccordionRoot[data-value] {} */
+
+.AccordionItem {
+  border-bottom: 1px solid var(--border);
+}
+/* .AccordionItem[data-disabled] {} */
+/* .AccordionItem[data-hidden] {} */
+/* .AccordionItem[data-index] {} */
+/* .AccordionItem[data-open] {} */
+/* .AccordionItem[data-orientation] {} */
+/* .AccordionItem[data-value] {} */
+
+/* .AccordionHeader {} */
+/* .AccordionHeader[data-disabled] {} */
+/* .AccordionHeader[data-hidden] {} */
+/* .AccordionHeader[data-index] {} */
+/* .AccordionHeader[data-open] {} */
+/* .AccordionHeader[data-orientation] {} */
+/* .AccordionHeader[data-value] {} */
+
+.AccordionTrigger {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.5rem 0;
+  font-weight: 600;
+  text-align: start;
+}
+.AccordionTrigger::after {
+  content: '+';
+}
+.AccordionTrigger[data-panel-open]::after {
+  content: '−';
+}
+/* .AccordionTrigger[data-disabled] {} */
+/* .AccordionTrigger[data-hidden] {} */
+/* .AccordionTrigger[data-index] {} */
+/* .AccordionTrigger[data-open] {} */
+/* .AccordionTrigger[data-orientation] {} */
+/* .AccordionTrigger[data-value] {} */
+
+.AccordionPanel {
+  /* --accordion-panel-height: ; */
+  /* --accordion-panel-width: ; */
+  padding: 0 0 0.75rem 0.75rem;
+  border-inline-start: 2px solid var(--muted);
+}
+/* .AccordionPanel[data-disabled] {} */
+/* .AccordionPanel[data-starting-style] {} */
+/* .AccordionPanel[data-ending-style] {} */
+/* .AccordionPanel[data-hidden] {} */
+/* .AccordionPanel[data-index] {} */
+/* .AccordionPanel[data-open] {} */
+/* .AccordionPanel[data-orientation] {} */
+/* .AccordionPanel[data-value] {} */
+
+.AlertDialogBackdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--backdrop);
+  z-index: var(--layer-modal);
+}
+/* .AlertDialogBackdrop[data-starting-style] {} */
+/* .AlertDialogBackdrop[data-ending-style] {} */
+/* .AlertDialogBackdrop[data-open] {} */
+
+.AlertDialogClose {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+/* .AlertDialogClose[data-disabled] {} */
+/* a dialog's own buttons carry a role as a Button does (see .Button[data-variant]) */
+.AlertDialogClose[data-variant='primary'] {
+  border-color: CanvasText;
+  background: CanvasText;
+  color: Canvas;
+}
+.AlertDialogClose[data-variant='danger'] {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.AlertDialogDescription {
+  flex-basis: 100%;
+  margin: 0 0 0.5rem;
+}
+
+.AlertDialogPopup {
+  /* --nested-dialogs: ; */
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  backdrop-filter: var(--surface-blur);
+  color: var(--surface-text);
+  z-index: var(--layer-modal);
+}
+/* .AlertDialogPopup[data-starting-style] {} */
+/* .AlertDialogPopup[data-ending-style] {} */
+/* .AlertDialogPopup[data-nested] {} */
+/* .AlertDialogPopup[data-nested-dialog-open] {} */
+/* .AlertDialogPopup[data-open] {} */
+
+/* .AlertDialogPortal {} */
+
+.AlertDialogTitle {
+  flex-basis: 100%;
+  margin: 0;
+  font-weight: 600;
+}
+
+.AlertDialogTrigger {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+/* .AlertDialogTrigger[data-disabled] {} */
+/* .AlertDialogTrigger[data-open] {} */
+/* a dialog's own buttons carry a role as a Button does (see .Button[data-variant]) */
+.AlertDialogTrigger[data-variant='primary'] {
+  border-color: CanvasText;
+  background: CanvasText;
+  color: Canvas;
+}
+.AlertDialogTrigger[data-variant='danger'] {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* .AlertDialogViewport {} */
+/* .AlertDialogViewport[data-starting-style] {} */
+/* .AlertDialogViewport[data-ending-style] {} */
+/* .AlertDialogViewport[data-nested] {} */
+/* .AlertDialogViewport[data-nested-dialog-open] {} */
+/* .AlertDialogViewport[data-open] {} */
+
+/* .AutocompleteTrigger {} */
+/* .AutocompleteTrigger[data-disabled] {} */
+/* .AutocompleteTrigger[data-valid] {} */
+/* .AutocompleteTrigger[data-invalid] {} */
+/* .AutocompleteTrigger[data-dirty] {} */
+/* .AutocompleteTrigger[data-touched] {} */
+/* .AutocompleteTrigger[data-filled] {} */
+/* .AutocompleteTrigger[data-focused] {} */
+/* .AutocompleteTrigger[data-list-empty] {} */
+/* .AutocompleteTrigger[data-open] {} */
+/* .AutocompleteTrigger[data-popup-side] {} */
+
+.AutocompleteInput {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+/* .AutocompleteInput[data-disabled] {} */
+/* .AutocompleteInput[data-readonly] {} */
+/* .AutocompleteInput[data-valid] {} */
+/* .AutocompleteInput[data-invalid] {} */
+/* .AutocompleteInput[data-dirty] {} */
+/* .AutocompleteInput[data-touched] {} */
+/* .AutocompleteInput[data-filled] {} */
+/* .AutocompleteInput[data-focused] {} */
+/* .AutocompleteInput[data-list-empty] {} */
+/* .AutocompleteInput[data-open] {} */
+/* .AutocompleteInput[data-popup-side] {} */
+
+/* .AutocompleteInputGroup {} */
+/* .AutocompleteInputGroup[data-disabled] {} */
+/* .AutocompleteInputGroup[data-readonly] {} */
+/* .AutocompleteInputGroup[data-valid] {} */
+/* .AutocompleteInputGroup[data-invalid] {} */
+/* .AutocompleteInputGroup[data-dirty] {} */
+/* .AutocompleteInputGroup[data-touched] {} */
+/* .AutocompleteInputGroup[data-filled] {} */
+/* .AutocompleteInputGroup[data-focused] {} */
+/* .AutocompleteInputGroup[data-list-empty] {} */
+/* .AutocompleteInputGroup[data-open] {} */
+/* .AutocompleteInputGroup[data-popup-side] {} */
+
+/* .AutocompleteIcon {} */
+
+/* .AutocompleteClear {} */
+/* .AutocompleteClear[data-disabled] {} */
+/* .AutocompleteClear[data-starting-style] {} */
+/* .AutocompleteClear[data-ending-style] {} */
+/* .AutocompleteClear[data-open] {} */
+/* .AutocompleteClear[data-visible] {} */
+
+/* .AutocompleteList {} */
+/* .AutocompleteList[data-empty] {} */
+
+/* .AutocompleteStatus {} */
+
+/* .AutocompletePortal {} */
+
+/* .AutocompleteBackdrop {} */
+/* .AutocompleteBackdrop[data-starting-style] {} */
+/* .AutocompleteBackdrop[data-ending-style] {} */
+/* .AutocompleteBackdrop[data-open] {} */
+
+/* .AutocompletePositioner {
+  --available-width: ;
+  --available-height: ;
+  --anchor-width: ;
+  --anchor-height: ;
+  --transform-origin: ;
+} */
+/* .AutocompletePositioner[data-align] {} */
+/* .AutocompletePositioner[data-anchor-hidden] {} */
+/* .AutocompletePositioner[data-empty] {} */
+/* .AutocompletePositioner[data-open] {} */
+/* .AutocompletePositioner[data-side] {} */
+
+.AutocompletePopup {
+  padding: 0.5rem;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  backdrop-filter: var(--surface-blur);
+  color: var(--surface-text);
+}
+/* .AutocompletePopup[data-starting-style] {} */
+/* .AutocompletePopup[data-ending-style] {} */
+/* .AutocompletePopup[data-align] {} */
+/* .AutocompletePopup[data-anchor-hidden] {} */
+/* .AutocompletePopup[data-empty] {} */
+/* .AutocompletePopup[data-open] {} */
+/* .AutocompletePopup[data-side] {} */
+
+/* .AutocompleteArrow {} */
+/* .AutocompleteArrow[data-align] {} */
+/* .AutocompleteArrow[data-open] {} */
+/* .AutocompleteArrow[data-side] {} */
+/* .AutocompleteArrow[data-uncentered] {} */
+
+/* .AutocompleteGroup {} */
+
+/* .AutocompleteGroupLabel {} */
+
+.AutocompleteItem {
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius);
+  cursor: default;
+  user-select: none;
+}
+/* .AutocompleteItem[data-disabled] {} */
+.AutocompleteItem[data-highlighted] {
+  background: var(--muted);
+}
+
+/* .AutocompleteRow {} */
+
+/* .AutocompleteEmpty {} */
+
+/* .AutocompleteSeparator {} */
+/* .AutocompleteSeparator[data-orientation] {} */
+
+.AvatarRoot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--muted);
+}
+/* .AvatarRoot[data-image-loading-status] {} */
+
+.AvatarImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* .AvatarImage[data-starting-style] {} */
+/* .AvatarImage[data-ending-style] {} */
+/* .AvatarImage[data-image-loading-status] {} */
+
+/* .AvatarFallback {} */
+/* .AvatarFallback[data-image-loading-status] {} */
+
+.Button {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.Button[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+/* the one action a form or dialog exists for: the page's own colours swapped, which follow the colour mode */
+.Button[data-variant='primary'] {
+  border-color: CanvasText;
+  background: CanvasText;
+  color: Canvas;
+}
+.Button[data-variant='danger'] {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.CheckboxRoot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-size);
+  height: var(--control-size);
+  margin-inline-end: 0.375rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  vertical-align: middle;
+}
+/* .CheckboxRoot[data-checked] {} */
+/* .CheckboxRoot[data-unchecked] {} */
+/* .CheckboxRoot[data-disabled] {} */
+/* .CheckboxRoot[data-readonly] {} */
+/* .CheckboxRoot[data-required] {} */
+/* .CheckboxRoot[data-valid] {} */
+/* .CheckboxRoot[data-invalid] {} */
+/* .CheckboxRoot[data-dirty] {} */
+/* .CheckboxRoot[data-touched] {} */
+/* .CheckboxRoot[data-filled] {} */
+/* .CheckboxRoot[data-focused] {} */
+/* .CheckboxRoot[data-indeterminate] {} */
+
+.CheckboxIndicator {
+  display: block;
+  width: 60%;
+  height: 60%;
+  border-radius: calc(var(--radius) / 2);
+  background: currentColor;
+}
+/* .CheckboxIndicator[data-checked] {} */
+/* .CheckboxIndicator[data-unchecked] {} */
+/* .CheckboxIndicator[data-disabled] {} */
+/* .CheckboxIndicator[data-readonly] {} */
+/* .CheckboxIndicator[data-required] {} */
+/* .CheckboxIndicator[data-valid] {} */
+/* .CheckboxIndicator[data-invalid] {} */
+/* .CheckboxIndicator[data-dirty] {} */
+/* .CheckboxIndicator[data-touched] {} */
+/* .CheckboxIndicator[data-filled] {} */
+/* .CheckboxIndicator[data-focused] {} */
+/* .CheckboxIndicator[data-indeterminate] {} */
+/* .CheckboxIndicator[data-starting-style] {} */
+/* .CheckboxIndicator[data-ending-style] {} */
+
+.CheckboxGroup {
+  display: flex;
+  gap: 0.75rem;
+}
+/* .CheckboxGroup[data-disabled] {} */
+/* .CheckboxGroup[data-valid] {} */
+/* .CheckboxGroup[data-invalid] {} */
+/* .CheckboxGroup[data-dirty] {} */
+/* .CheckboxGroup[data-touched] {} */
+/* .CheckboxGroup[data-filled] {} */
+/* .CheckboxGroup[data-focused] {} */
+
+/* .CollapsibleRoot {} */
+/* .CollapsibleRoot[data-disabled] {} */
+/* .CollapsibleRoot[data-starting-style] {} */
+/* .CollapsibleRoot[data-ending-style] {} */
+/* .CollapsibleRoot[data-open] {} */
+
+.CollapsibleTrigger {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+/* .CollapsibleTrigger[data-disabled] {} */
+/* .CollapsibleTrigger[data-starting-style] {} */
+/* .CollapsibleTrigger[data-ending-style] {} */
+/* .CollapsibleTrigger[data-open] {} */
+
+.CollapsiblePanel {
+  /* --collapsible-panel-height: ; */
+  /* --collapsible-panel-width: ; */
+  padding-top: 0.5rem;
+}
+/* .CollapsiblePanel[data-disabled] {} */
+/* .CollapsiblePanel[data-starting-style] {} */
+/* .CollapsiblePanel[data-ending-style] {} */
+/* .CollapsiblePanel[data-open] {} */
+
+/* .ComboboxLabel {} */
+/* .ComboboxLabel[data-disabled] {} */
+/* .ComboboxLabel[data-valid] {} */
+/* .ComboboxLabel[data-invalid] {} */
+/* .ComboboxLabel[data-dirty] {} */
+/* .ComboboxLabel[data-touched] {} */
+/* .ComboboxLabel[data-filled] {} */
+/* .ComboboxLabel[data-focused] {} */
+
+.ComboboxInput {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+/* .ComboboxInput[data-disabled] {} */
+/* .ComboboxInput[data-readonly] {} */
+/* .ComboboxInput[data-valid] {} */
+/* .ComboboxInput[data-invalid] {} */
+/* .ComboboxInput[data-dirty] {} */
+/* .ComboboxInput[data-touched] {} */
+/* .ComboboxInput[data-filled] {} */
+/* .ComboboxInput[data-focused] {} */
+/* .ComboboxInput[data-list-empty] {} */
+/* .ComboboxInput[data-open] {} */
+/* .ComboboxInput[data-popup-side] {} */
+
+/* .ComboboxInputGroup {} */
+/* .ComboboxInputGroup[data-disabled] {} */
+/* .ComboboxInputGroup[data-readonly] {} */
+/* .ComboboxInputGroup[data-valid] {} */
+/* .ComboboxInputGroup[data-invalid] {} */
+/* .ComboboxInputGroup[data-dirty] {} */
+/* .ComboboxInputGroup[data-touched] {} */
+/* .ComboboxInputGroup[data-filled] {} */
+/* .ComboboxInputGroup[data-focused] {} */
+/* .ComboboxInputGroup[data-list-empty] {} */
+/* .ComboboxInputGroup[data-open] {} */
+/* .ComboboxInputGroup[data-placeholder] {} */
+/* .ComboboxInputGroup[data-popup-side] {} */
+
+/* .ComboboxTrigger {} */
+/* .ComboboxTrigger[data-disabled] {} */
+/* .ComboboxTrigger[data-valid] {} */
+/* .ComboboxTrigger[data-invalid] {} */
+/* .ComboboxTrigger[data-dirty] {} */
+/* .ComboboxTrigger[data-touched] {} */
+/* .ComboboxTrigger[data-filled] {} */
+/* .ComboboxTrigger[data-focused] {} */
+/* .ComboboxTrigger[data-list-empty] {} */
+/* .ComboboxTrigger[data-open] {} */
+/* .ComboboxTrigger[data-placeholder] {} */
+/* .ComboboxTrigger[data-popup-side] {} */
+
+/* .ComboboxList {} */
+/* .ComboboxList[data-empty] {} */
+
+/* .ComboboxStatus {} */
+
+/* .ComboboxPortal {} */
+
+/* .ComboboxBackdrop {} */
+/* .ComboboxBackdrop[data-starting-style] {} */
+/* .ComboboxBackdrop[data-ending-style] {} */
+/* .ComboboxBackdrop[data-open] {} */
+
+/* .ComboboxPositioner {
+  --available-width: ;
+  --available-height: ;
+  --anchor-width: ;
+  --anchor-height: ;
+  --transform-origin: ;
+} */
+/* .ComboboxPositioner[data-align] {} */
+/* .ComboboxPositioner[data-anchor-hidden] {} */
+/* .ComboboxPositioner[data-empty] {} */
+/* .ComboboxPositioner[data-open] {} */
+/* .ComboboxPositioner[data-side] {} */
+
+.ComboboxPopup {
+  padding: 0.5rem;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  backdrop-filter: var(--surface-blur);
+  color: var(--surface-text);
+}
+/* .ComboboxPopup[data-starting-style] {} */
+/* .ComboboxPopup[data-ending-style] {} */
+/* .ComboboxPopup[data-align] {} */
+/* .ComboboxPopup[data-anchor-hidden] {} */
+/* .ComboboxPopup[data-empty] {} */
+/* .ComboboxPopup[data-open] {} */
+/* .ComboboxPopup[data-side] {} */
+
+/* .ComboboxArrow {} */
+/* .ComboboxArrow[data-align] {} */
+/* .ComboboxArrow[data-open] {} */
+/* .ComboboxArrow[data-side] {} */
+/* .ComboboxArrow[data-uncentered] {} */
+
+/* .ComboboxIcon {} */
+
+/* .ComboboxGroup {} */
+
+/* .ComboboxGroupLabel {} */
+
+.ComboboxItem {
+  position: relative;
+  padding: 0.25rem 0.5rem 0.25rem 2rem;
+  border-radius: var(--radius);
+  cursor: default;
+  user-select: none;
+}
+/* .ComboboxItem[data-disabled] {} */
+.ComboboxItem[data-highlighted] {
+  background: var(--muted);
+}
+/* .ComboboxItem[data-selected] {} */
+
+.ComboboxItemIndicator {
+  position: absolute;
+  left: 0.5rem;
+}
+/* .ComboboxItemIndicator[data-starting-style] {} */
+/* .ComboboxItemIndicator[data-ending-style] {} */
+/* .ComboboxItemIndicator[data-selected] {} */
+
+/* .ComboboxChips {} */
+
+/* .ComboboxChip {} */
+/* .ComboboxChip[data-disabled] {} */
+
+/* .ComboboxChipRemove {} */
+/* .ComboboxChipRemove[data-disabled] {} */
+
+/* .ComboboxRow {} */
+
+/* .ComboboxEmpty {} */
+
+/* .ComboboxClear {} */
+/* .ComboboxClear[data-disabled] {} */
+/* .ComboboxClear[data-starting-style] {} */
+/* .ComboboxClear[data-ending-style] {} */
+/* .ComboboxClear[data-open] {} */
+/* .ComboboxClear[data-visible] {} */
+
+.ContextMenuTrigger {
+  padding: 1rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+/* .ContextMenuTrigger[data-open] {} */
+
+/* .ContextMenuBackdrop {} */
+/* .ContextMenuBackdrop[data-starting-style] {} */
+/* .ContextMenuBackdrop[data-ending-style] {} */
+/* .ContextMenuBackdrop[data-open] {} */
+
+/* .ContextMenuPortal {} */
+
+/* .ContextMenuPositioner {
+  --available-width: ;
+  --available-height: ;
+  --anchor-width: ;
+  --anchor-height: ;
+  --transform-origin: ;
+} */
+/* .ContextMenuPositioner[data-align] {} */
+/* .ContextMenuPositioner[data-anchor-hidden] {} */
+/* .ContextMenuPositioner[data-instant] {} */
+/* .ContextMenuPositioner[data-nested] {} */
+/* .ContextMenuPositioner[data-open] {} */
+/* .ContextMenuPositioner[data-side] {} */
+
+.ContextMenuPopup {
+  padding: 0.5rem;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  backdrop-filter: var(--surface-blur);
+  color: var(--surface-text);
+}
+/* .ContextMenuPopup[data-starting-style] {} */
+/* .ContextMenuPopup[data-ending-style] {} */
+/* .ContextMenuPopup[data-align] {} */
+/* .ContextMenuPopup[data-instant] {} */
+/* .ContextMenuPopup[data-nested] {} */
+/* .ContextMenuPopup[data-open] {} */
+/* .ContextMenuPopup[data-side] {} */
+
+/* .ContextMenuArrow {} */
+/* .ContextMenuArrow[data-align] {} */
+/* .ContextMenuArrow[data-open] {} */
+/* .ContextMenuArrow[data-side] {} */
+/* .ContextMenuArrow[data-uncentered] {} */
+
+/* .ContextMenuGroup {} */
+
+/* .ContextMenuGroupLabel {} */
+
+.ContextMenuItem {
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius);
+  cursor: default;
+  user-select: none;
+}
+/* .ContextMenuItem[data-disabled] {} */
+.ContextMenuItem[data-highlighted] {
+  background: var(--muted);
+}
+
+/* .ContextMenuCheckboxItem {} */
+/* .ContextMenuCheckboxItem[data-checked] {} */
+/* .ContextMenuCheckboxItem[data-unchecked] {} */
+/* .ContextMenuCheckboxItem[data-disabled] {} */
+/* .ContextMenuCheckboxItem[data-highlighted] {} */
+
+/* .ContextMenuCheckboxItemIndicator {} */
+/* .ContextMenuCheckboxItemIndicator[data-checked] {} */
+/* .ContextMenuCheckboxItemIndicator[data-unchecked] {} */
+/* .ContextMenuCheckboxItemIndicator[data-disabled] {} */
+/* .ContextMenuCheckboxItemIndicator[data-starting-style] {} */
+/* .ContextMenuCheckboxItemIndicator[data-ending-style] {} */
+/* .ContextMenuCheckboxItemIndicator[data-highlighted] {} */
+
+/* .ContextMenuLinkItem {} */
+/* .ContextMenuLinkItem[data-highlighted] {} */
+
+/* .ContextMenuRadioGroup {} */
+/* .ContextMenuRadioGroup[data-disabled] {} */
+
+/* .ContextMenuRadioItem {} */
+/* .ContextMenuRadioItem[data-checked] {} */
+/* .ContextMenuRadioItem[data-unchecked] {} */
+/* .ContextMenuRadioItem[data-disabled] {} */
+/* .ContextMenuRadioItem[data-highlighted] {} */
+
+/* .ContextMenuRadioItemIndicator {} */
+/* .ContextMenuRadioItemIndicator[data-checked] {} */
+/* .ContextMenuRadioItemIndicator[data-unchecked] {} */
+/* .ContextMenuRadioItemIndicator[data-disabled] {} */
+/* .ContextMenuRadioItemIndicator[data-starting-style] {} */
+/* .ContextMenuRadioItemIndicator[data-ending-style] {} */
+/* .ContextMenuRadioItemIndicator[data-highlighted] {} */
+
+/* .ContextMenuSubmenuTrigger {} */
+/* .ContextMenuSubmenuTrigger[data-disabled] {} */
+/* .ContextMenuSubmenuTrigger[data-highlighted] {} */
+/* .ContextMenuSubmenuTrigger[data-open] {} */
+
+/* .ContextMenuSeparator {} */
+/* .ContextMenuSeparator[data-orientation] {} */
+
+.DialogBackdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--backdrop);
+  z-index: var(--layer-modal);
+}
+/* .DialogBackdrop[data-starting-style] {} */
+/* .DialogBackdrop[data-ending-style] {} */
+/* .DialogBackdrop[data-open] {} */
+
+.DialogClose {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+/* .DialogClose[data-disabled] {} */
+/* a dialog's own buttons carry a role as a Button does (see .Button[data-variant]) */
+.DialogClose[data-variant='primary'] {
+  border-color: CanvasText;
+  background: CanvasText;
+  color: Canvas;
+}
+.DialogClose[data-variant='danger'] {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.DialogDescription {
+  flex-basis: 100%;
+  margin: 0 0 0.5rem;
+}
+
+.DialogPopup {
+  /* --nested-dialogs: ; */
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  backdrop-filter: var(--surface-blur);
+  color: var(--surface-text);
+  z-index: var(--layer-modal);
+}
+/* .DialogPopup[data-starting-style] {} */
+/* .DialogPopup[data-ending-style] {} */
+/* .DialogPopup[data-nested] {} */
+/* .DialogPopup[data-nested-dialog-open] {} */
+/* .DialogPopup[data-open] {} */
+
+/* .DialogPortal {} */
+
+/* .DialogViewport {} */
+/* .DialogViewport[data-starting-style] {} */
+/* .DialogViewport[data-ending-style] {} */
+/* .DialogViewport[data-nested] {} */
+/* .DialogViewport[data-nested-dialog-open] {} */
+/* .DialogViewport[data-open] {} */
+
+.DialogTitle {
+  flex-basis: 100%;
+  margin: 0;
+  font-weight: 600;
+}
+
+.DialogTrigger {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+/* .DialogTrigger[data-disabled] {} */
+/* .DialogTrigger[data-open] {} */
+/* a dialog's own buttons carry a role as a Button does (see .Button[data-variant]) */
+.DialogTrigger[data-variant='primary'] {
+  border-color: CanvasText;
+  background: CanvasText;
+  color: Canvas;
+}
+.DialogTrigger[data-variant='danger'] {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.DrawerBackdrop {
+  /* --drawer-swipe-progress: ; */
+  position: fixed;
+  inset: 0;
+  background: var(--backdrop);
+  z-index: var(--layer-modal);
+}
+/* .DrawerBackdrop[data-starting-style] {} */
+/* .DrawerBackdrop[data-ending-style] {} */
+/* .DrawerBackdrop[data-open] {} */
+
+.DrawerClose {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+/* .DrawerClose[data-disabled] {} */
+
+/* .DrawerContent {} */
+
+.DrawerDescription {
+  flex-basis: 100%;
+  margin: 0 0 0.5rem;
+}
+
+/* .DrawerIndent {} */
+/* .DrawerIndent[data-active] {} */
+
+/* .DrawerIndentBackground {} */
+/* .DrawerIndentBackground[data-active] {} */
+
+.DrawerPopup {
+  /* --nested-drawers: ; */
+  /* --drawer-height: ; */
+  /* --drawer-frontmost-height: ; */
+  /* --drawer-swipe-movement-x: ; */
+  /* --drawer-swipe-movement-y: ; */
+  /* --drawer-snap-point-offset: ; */
+  /* --drawer-swipe-strength: ; */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  backdrop-filter: var(--surface-blur);
+  color: var(--surface-text);
+  box-sizing: border-box;
+  width: 100%;
+  transform: translateY(var(--drawer-swipe-movement-y, 0px));
+}
+/* .DrawerPopup[data-starting-style] {} */
+/* .DrawerPopup[data-ending-style] {} */
+/* .DrawerPopup[data-expanded] {} */
+/* .DrawerPopup[data-nested] {} */
+/* .DrawerPopup[data-nested-drawer-open] {} */
+/* .DrawerPopup[data-nested-drawer-swiping] {} */
+/* .DrawerPopup[data-open] {} */
+/* .DrawerPopup[data-swipe-direction] {} */
+/* .DrawerPopup[data-swiping] {} */
+
+/* .DrawerPortal {} */
+
+/* .DrawerSwipeArea {} */
+/* .DrawerSwipeArea[data-disabled] {} */
+/* .DrawerSwipeArea[data-open] {} */
+/* .DrawerSwipeArea[data-swipe-direction] {} */
+/* .DrawerSwipeArea[data-swiping] {} */
+
+.DrawerTitle {
+  flex-basis: 100%;
+  margin: 0;
+  font-weight: 600;
+}
+
+.DrawerTrigger {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+/* .DrawerTrigger[data-disabled] {} */
+/* .DrawerTrigger[data-open] {} */
+
+.DrawerViewport {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  z-index: var(--layer-modal);
+}
+/* .DrawerViewport[data-starting-style] {} */
+/* .DrawerViewport[data-ending-style] {} */
+/* .DrawerViewport[data-nested] {} */
+/* .DrawerViewport[data-nested-dialog-open] {} */
+/* .DrawerViewport[data-open] {} */
+
+.FieldRoot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+/* .FieldRoot[data-disabled] {} */
+/* .FieldRoot[data-valid] {} */
+/* .FieldRoot[data-invalid] {} */
+/* .FieldRoot[data-dirty] {} */
+/* .FieldRoot[data-touched] {} */
+/* .FieldRoot[data-filled] {} */
+/* .FieldRoot[data-focused] {} */
+
+/* .FieldLabel {} */
+/* .FieldLabel[data-disabled] {} */
+/* .FieldLabel[data-valid] {} */
+/* .FieldLabel[data-invalid] {} */
+/* .FieldLabel[data-dirty] {} */
+/* .FieldLabel[data-touched] {} */
+/* .FieldLabel[data-filled] {} */
+/* .FieldLabel[data-focused] {} */
+
+.FieldError {
+  font-size: 0.875em;
+  color: var(--danger);
+}
+/* .FieldError[data-disabled] {} */
+/* .FieldError[data-valid] {} */
+/* .FieldError[data-invalid] {} */
+/* .FieldError[data-dirty] {} */
+/* .FieldError[data-touched] {} */
+/* .FieldError[data-filled] {} */
+/* .FieldError[data-focused] {} */
+/* .FieldError[data-starting-style] {} */
+/* .FieldError[data-ending-style] {} */
+
+.FieldDescription {
+  font-size: 0.875em;
+  opacity: 0.7;
+}
+/* .FieldDescription[data-disabled] {} */
+/* .FieldDescription[data-valid] {} */
+/* .FieldDescription[data-invalid] {} */
+/* .FieldDescription[data-dirty] {} */
+/* .FieldDescription[data-touched] {} */
+/* .FieldDescription[data-filled] {} */
+/* .FieldDescription[data-focused] {} */
+
+.FieldControl {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+/* .FieldControl[data-disabled] {} */
+/* .FieldControl[data-valid] {} */
+/* an invalid value is marked on the control itself, beside the error that says why */
+.FieldControl[data-invalid] {
+  border-color: var(--danger);
+}
+/* .FieldControl[data-dirty] {} */
+/* .FieldControl[data-touched] {} */
+/* .FieldControl[data-filled] {} */
+/* .FieldControl[data-focused] {} */
+
+/* .FieldItem {} */
+/* .FieldItem[data-disabled] {} */
+/* .FieldItem[data-valid] {} */
+/* .FieldItem[data-invalid] {} */
+/* .FieldItem[data-dirty] {} */
+/* .FieldItem[data-touched] {} */
+/* .FieldItem[data-filled] {} */
+/* .FieldItem[data-focused] {} */
+
+.FieldsetRoot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+/* .FieldsetRoot[data-disabled] {} */
+
+.FieldsetLegend {
+  margin-bottom: 0.25rem;
+  padding: 0;
+  font-weight: 600;
+}
+/* .FieldsetLegend[data-disabled] {} */
+
+.Form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.Input {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+/* .Input[data-disabled] {} */
+/* .Input[data-valid] {} */
+/* .Input[data-invalid] {} */
+/* .Input[data-dirty] {} */
+/* .Input[data-touched] {} */
+/* .Input[data-filled] {} */
+/* .Input[data-focused] {} */
+
+/* .MenuArrow {} */
+/* .MenuArrow[data-align] {} */
+/* .MenuArrow[data-open] {} */
+/* .MenuArrow[data-side] {} */
+/* .MenuArrow[data-uncentered] {} */
+
+/* .MenuBackdrop {} */
+/* .MenuBackdrop[data-starting-style] {} */
+/* .MenuBackdrop[data-ending-style] {} */
+/* .MenuBackdrop[data-open] {} */
+
+/* .MenuCheckboxItem {} */
+/* .MenuCheckboxItem[data-checked] {} */
+/* .MenuCheckboxItem[data-unchecked] {} */
+/* .MenuCheckboxItem[data-disabled] {} */
+/* .MenuCheckboxItem[data-highlighted] {} */
+
+/* .MenuCheckboxItemIndicator {} */
+/* .MenuCheckboxItemIndicator[data-checked] {} */
+/* .MenuCheckboxItemIndicator[data-unchecked] {} */
+/* .MenuCheckboxItemIndicator[data-disabled] {} */
+/* .MenuCheckboxItemIndicator[data-starting-style] {} */
+/* .MenuCheckboxItemIndicator[data-ending-style] {} */
+/* .MenuCheckboxItemIndicator[data-highlighted] {} */
+
+/* .MenuGroup {} */
+
+/* .MenuGroupLabel {} */
+
+.MenuItem {
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius);
+  cursor: default;
+  user-select: none;
+}
+.MenuItem[data-disabled] {
+  opacity: 0.5;
+}
+.MenuItem[data-highlighted] {
+  background: var(--muted);
+}
+
+/* .MenuLinkItem {} */
+/* .MenuLinkItem[data-highlighted] {} */
+
+.MenuPopup {
+  padding: 0.5rem;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  backdrop-filter: var(--surface-blur);
+  color: var(--surface-text);
+}
+/* .MenuPopup[data-starting-style] {} */
+/* .MenuPopup[data-ending-style] {} */
+/* .MenuPopup[data-align] {} */
+/* .MenuPopup[data-instant] {} */
+/* .MenuPopup[data-nested] {} */
+/* .MenuPopup[data-open] {} */
+/* .MenuPopup[data-side] {} */
+
+/* .MenuPortal {} */
+
+/* .MenuPositioner {
+  --available-width: ;
+  --available-height: ;
+  --anchor-width: ;
+  --anchor-height: ;
+  --transform-origin: ;
+} */
+/* .MenuPositioner[data-align] {} */
+/* .MenuPositioner[data-anchor-hidden] {} */
+/* .MenuPositioner[data-instant] {} */
+/* .MenuPositioner[data-nested] {} */
+/* .MenuPositioner[data-open] {} */
+/* .MenuPositioner[data-side] {} */
+
+/* .MenuRadioGroup {} */
+/* .MenuRadioGroup[data-disabled] {} */
+
+.MenuRadioItem {
+  position: relative;
+  padding: 0.25rem 0.5rem 0.25rem 2rem;
+  border-radius: var(--radius);
+  cursor: default;
+  user-select: none;
+}
+/* .MenuRadioItem[data-checked] {} */
+/* .MenuRadioItem[data-unchecked] {} */
+/* .MenuRadioItem[data-disabled] {} */
+.MenuRadioItem[data-highlighted] {
+  background: var(--muted);
+}
+
+.MenuRadioItemIndicator {
+  position: absolute;
+  left: 0.5rem;
+}
+/* .MenuRadioItemIndicator[data-checked] {} */
+/* .MenuRadioItemIndicator[data-unchecked] {} */
+/* .MenuRadioItemIndicator[data-disabled] {} */
+/* .MenuRadioItemIndicator[data-starting-style] {} */
+/* .MenuRadioItemIndicator[data-ending-style] {} */
+/* .MenuRadioItemIndicator[data-highlighted] {} */
+
+.MenuTrigger {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+/* .MenuTrigger[data-disabled] {} */
+/* .MenuTrigger[data-open] {} */
+
+/* .MenuViewport {
+  --popup-width: ;
+  --popup-height: ;
+} */
+/* .MenuViewport[data-activation-direction] {} */
+/* .MenuViewport[data-instant] {} */
+/* .MenuViewport[data-transitioning] {} */
+
+.MenuSeparator {
+  height: 1px;
+  margin-block: 0.25rem;
+  background: var(--border);
+}
+/* .MenuSeparator[data-orientation] {} */
+
+/* .MenuSubmenuTrigger {} */
+/* .MenuSubmenuTrigger[data-disabled] {} */
+/* .MenuSubmenuTrigger[data-highlighted] {} */
+/* .MenuSubmenuTrigger[data-open] {} */
+
+.Menubar {
+  display: flex;
+  gap: 0.25rem;
+}
+/* .Menubar[data-has-submenu-open] {} */
+/* .Menubar[data-modal] {} */
+/* .Menubar[data-orientation] {} */
+
+/* .MeterRoot {} */
+
+.MeterTrack {
+  width: 12rem;
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--muted);
+}
+
+.MeterIndicator {
+  height: 100%;
+  background: currentColor;
+}
+
+/* .MeterValue {} */
+
+/* .MeterLabel {} */
+
+/* .NavigationMenuRoot {} */
+/* .NavigationMenuRoot[data-nested] {} */
+/* .NavigationMenuRoot[data-open] {} */
+
+.NavigationMenuList {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+/* .NavigationMenuList[data-open] {} */
+
+/* .NavigationMenuItem {} */
+
+.NavigationMenuContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+/* .NavigationMenuContent[data-starting-style] {} */
+/* .NavigationMenuContent[data-ending-style] {} */
+/* .NavigationMenuContent[data-activation-direction] {} */
+/* .NavigationMenuContent[data-open] {} */
+
+.NavigationMenuTrigger {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+/* .NavigationMenuTrigger[data-open] {} */
+
+/* .NavigationMenuPortal {} */
+
+/* .NavigationMenuPositioner {
+  --available-width: ;
+  --available-height: ;
+  --anchor-width: ;
+  --anchor-height: ;
+  --transform-origin: ;
+  --positioner-width: ;
+  --positioner-height: ;
+} */
+/* .NavigationMenuPositioner[data-align] {} */
+/* .NavigationMenuPositioner[data-anchor-hidden] {} */
+/* .NavigationMenuPositioner[data-instant] {} */
+/* .NavigationMenuPositioner[data-open] {} */
+/* .NavigationMenuPositioner[data-side] {} */
+
+/* .NavigationMenuViewport {} */
+
+/* .NavigationMenuBackdrop {} */
+/* .NavigationMenuBackdrop[data-starting-style] {} */
+/* .NavigationMenuBackdrop[data-ending-style] {} */
+/* .NavigationMenuBackdrop[data-open] {} */
+
+.NavigationMenuPopup {
+  /* --popup-width: ; */
+  /* --popup-height: ; */
+  padding: 0.5rem;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  backdrop-filter: var(--surface-blur);
+  color: var(--surface-text);
+}
+/* .NavigationMenuPopup[data-starting-style] {} */
+/* .NavigationMenuPopup[data-ending-style] {} */
+/* .NavigationMenuPopup[data-align] {} */
+/* .NavigationMenuPopup[data-anchor-hidden] {} */
+/* .NavigationMenuPopup[data-open] {} */
+/* .NavigationMenuPopup[data-side] {} */
+
+/* .NavigationMenuArrow {} */
+/* .NavigationMenuArrow[data-align] {} */
+/* .NavigationMenuArrow[data-open] {} */
+/* .NavigationMenuArrow[data-side] {} */
+/* .NavigationMenuArrow[data-uncentered] {} */
+
+.NavigationMenuLink {
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius);
+  color: inherit;
+  text-decoration: none;
+}
+.NavigationMenuLink[data-active] {
+  background: var(--muted);
+}
+.NavigationMenuLink:hover {
+  background: var(--muted);
+}
+
+/* .NavigationMenuIcon {} */
+/* .NavigationMenuIcon[data-open] {} */
+
+/* .NumberFieldRoot {} */
+/* .NumberFieldRoot[data-disabled] {} */
+/* .NumberFieldRoot[data-readonly] {} */
+/* .NumberFieldRoot[data-required] {} */
+/* .NumberFieldRoot[data-valid] {} */
+/* .NumberFieldRoot[data-invalid] {} */
+/* .NumberFieldRoot[data-dirty] {} */
+/* .NumberFieldRoot[data-touched] {} */
+/* .NumberFieldRoot[data-filled] {} */
+/* .NumberFieldRoot[data-focused] {} */
+/* .NumberFieldRoot[data-input-value] {} */
+/* .NumberFieldRoot[data-scrubbing] {} */
+/* .NumberFieldRoot[data-value] {} */
+
+.NumberFieldGroup {
+  display: flex;
+  gap: 0.25rem;
+}
+/* .NumberFieldGroup[data-disabled] {} */
+/* .NumberFieldGroup[data-readonly] {} */
+/* .NumberFieldGroup[data-required] {} */
+/* .NumberFieldGroup[data-valid] {} */
+/* .NumberFieldGroup[data-invalid] {} */
+/* .NumberFieldGroup[data-dirty] {} */
+/* .NumberFieldGroup[data-touched] {} */
+/* .NumberFieldGroup[data-filled] {} */
+/* .NumberFieldGroup[data-focused] {} */
+/* .NumberFieldGroup[data-input-value] {} */
+/* .NumberFieldGroup[data-scrubbing] {} */
+/* .NumberFieldGroup[data-value] {} */
+
+.NumberFieldIncrement {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+/* .NumberFieldIncrement[data-disabled] {} */
+/* .NumberFieldIncrement[data-readonly] {} */
+/* .NumberFieldIncrement[data-required] {} */
+/* .NumberFieldIncrement[data-valid] {} */
+/* .NumberFieldIncrement[data-invalid] {} */
+/* .NumberFieldIncrement[data-dirty] {} */
+/* .NumberFieldIncrement[data-touched] {} */
+/* .NumberFieldIncrement[data-filled] {} */
+/* .NumberFieldIncrement[data-focused] {} */
+/* .NumberFieldIncrement[data-input-value] {} */
+/* .NumberFieldIncrement[data-scrubbing] {} */
+/* .NumberFieldIncrement[data-value] {} */
+
+.NumberFieldDecrement {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+/* .NumberFieldDecrement[data-disabled] {} */
+/* .NumberFieldDecrement[data-readonly] {} */
+/* .NumberFieldDecrement[data-required] {} */
+/* .NumberFieldDecrement[data-valid] {} */
+/* .NumberFieldDecrement[data-invalid] {} */
+/* .NumberFieldDecrement[data-dirty] {} */
+/* .NumberFieldDecrement[data-touched] {} */
+/* .NumberFieldDecrement[data-filled] {} */
+/* .NumberFieldDecrement[data-focused] {} */
+/* .NumberFieldDecrement[data-input-value] {} */
+/* .NumberFieldDecrement[data-scrubbing] {} */
+/* .NumberFieldDecrement[data-value] {} */
+
+.NumberFieldInput {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  width: 5rem;
+}
+/* .NumberFieldInput[data-disabled] {} */
+/* .NumberFieldInput[data-readonly] {} */
+/* .NumberFieldInput[data-required] {} */
+/* .NumberFieldInput[data-valid] {} */
+/* .NumberFieldInput[data-invalid] {} */
+/* .NumberFieldInput[data-dirty] {} */
+/* .NumberFieldInput[data-touched] {} */
+/* .NumberFieldInput[data-filled] {} */
+/* .NumberFieldInput[data-focused] {} */
+/* .NumberFieldInput[data-input-value] {} */
+/* .NumberFieldInput[data-scrubbing] {} */
+/* .NumberFieldInput[data-value] {} */
+
+/* .NumberFieldScrubArea {} */
+/* .NumberFieldScrubArea[data-disabled] {} */
+/* .NumberFieldScrubArea[data-readonly] {} */
+/* .NumberFieldScrubArea[data-required] {} */
+/* .NumberFieldScrubArea[data-valid] {} */
+/* .NumberFieldScrubArea[data-invalid] {} */
+/* .NumberFieldScrubArea[data-dirty] {} */
+/* .NumberFieldScrubArea[data-touched] {} */
+/* .NumberFieldScrubArea[data-filled] {} */
+/* .NumberFieldScrubArea[data-focused] {} */
+/* .NumberFieldScrubArea[data-input-value] {} */
+/* .NumberFieldScrubArea[data-scrubbing] {} */
+/* .NumberFieldScrubArea[data-value] {} */
+
+/* .NumberFieldScrubAreaCursor {} */
+/* .NumberFieldScrubAreaCursor[data-disabled] {} */
+/* .NumberFieldScrubAreaCursor[data-readonly] {} */
+/* .NumberFieldScrubAreaCursor[data-required] {} */
+/* .NumberFieldScrubAreaCursor[data-valid] {} */
+/* .NumberFieldScrubAreaCursor[data-invalid] {} */
+/* .NumberFieldScrubAreaCursor[data-dirty] {} */
+/* .NumberFieldScrubAreaCursor[data-touched] {} */
+/* .NumberFieldScrubAreaCursor[data-filled] {} */
+/* .NumberFieldScrubAreaCursor[data-focused] {} */
+/* .NumberFieldScrubAreaCursor[data-input-value] {} */
+/* .NumberFieldScrubAreaCursor[data-scrubbing] {} */
+/* .NumberFieldScrubAreaCursor[data-value] {} */
+
+.OTPFieldRoot {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+/* .OTPFieldRoot[data-disabled] {} */
+/* .OTPFieldRoot[data-readonly] {} */
+/* .OTPFieldRoot[data-required] {} */
+/* .OTPFieldRoot[data-valid] {} */
+/* .OTPFieldRoot[data-invalid] {} */
+/* .OTPFieldRoot[data-dirty] {} */
+/* .OTPFieldRoot[data-touched] {} */
+/* .OTPFieldRoot[data-filled] {} */
+/* .OTPFieldRoot[data-focused] {} */
+/* .OTPFieldRoot[data-complete] {} */
+/* .OTPFieldRoot[data-length] {} */
+/* .OTPFieldRoot[data-value] {} */
+
+.OTPFieldInput {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  width: 2em;
+  text-align: center;
+}
+/* .OTPFieldInput[data-disabled] {} */
+/* .OTPFieldInput[data-readonly] {} */
+/* .OTPFieldInput[data-required] {} */
+/* .OTPFieldInput[data-valid] {} */
+/* .OTPFieldInput[data-invalid] {} */
+/* .OTPFieldInput[data-dirty] {} */
+/* .OTPFieldInput[data-touched] {} */
+/* .OTPFieldInput[data-filled] {} */
+/* .OTPFieldInput[data-focused] {} */
+/* .OTPFieldInput[data-complete] {} */
+/* .OTPFieldInput[data-index] {} */
+/* .OTPFieldInput[data-length] {} */
+/* .OTPFieldInput[data-value] {} */
+
+.OTPFieldSeparator {
+  width: 0.5rem;
+  height: 1px;
+  background: var(--border);
+}
+/* .OTPFieldSeparator[data-orientation] {} */
+
+.PopoverTrigger {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+/* .PopoverTrigger[data-disabled] {} */
+/* .PopoverTrigger[data-open] {} */
+
+/* .PopoverPortal {} */
+
+/* .PopoverPositioner {
+  --available-width: ;
+  --available-height: ;
+  --anchor-width: ;
+  --anchor-height: ;
+  --transform-origin: ;
+  --positioner-width: ;
+  --positioner-height: ;
+} */
+/* .PopoverPositioner[data-align] {} */
+/* .PopoverPositioner[data-anchor-hidden] {} */
+/* .PopoverPositioner[data-instant] {} */
+/* .PopoverPositioner[data-open] {} */
+/* .PopoverPositioner[data-side] {} */
+
+.PopoverPopup {
+  /* --popup-width: ; */
+  /* --popup-height: ; */
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  backdrop-filter: var(--surface-blur);
+  color: var(--surface-text);
+}
+/* .PopoverPopup[data-starting-style] {} */
+/* .PopoverPopup[data-ending-style] {} */
+/* .PopoverPopup[data-align] {} */
+/* .PopoverPopup[data-instant] {} */
+/* .PopoverPopup[data-open] {} */
+/* .PopoverPopup[data-side] {} */
+
+/* .PopoverArrow {} */
+/* .PopoverArrow[data-align] {} */
+/* .PopoverArrow[data-open] {} */
+/* .PopoverArrow[data-side] {} */
+/* .PopoverArrow[data-uncentered] {} */
+
+/* .PopoverBackdrop {} */
+/* .PopoverBackdrop[data-starting-style] {} */
+/* .PopoverBackdrop[data-ending-style] {} */
+/* .PopoverBackdrop[data-open] {} */
+
+.PopoverTitle {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* .PopoverDescription {} */
+
+.PopoverClose {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* .PopoverViewport {
+  --popup-width: ;
+  --popup-height: ;
+} */
+/* .PopoverViewport[data-activation-direction] {} */
+/* .PopoverViewport[data-instant] {} */
+/* .PopoverViewport[data-transitioning] {} */
+
+/* .PreviewCardPortal {} */
+
+/* .PreviewCardTrigger {} */
+/* .PreviewCardTrigger[data-open] {} */
+
+/* .PreviewCardPositioner {
+  --available-width: ;
+  --available-height: ;
+  --anchor-width: ;
+  --anchor-height: ;
+  --transform-origin: ;
+} */
+/* .PreviewCardPositioner[data-align] {} */
+/* .PreviewCardPositioner[data-anchor-hidden] {} */
+/* .PreviewCardPositioner[data-instant] {} */
+/* .PreviewCardPositioner[data-open] {} */
+/* .PreviewCardPositioner[data-side] {} */
+
+.PreviewCardPopup {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  backdrop-filter: var(--surface-blur);
+  color: var(--surface-text);
+}
+/* .PreviewCardPopup[data-starting-style] {} */
+/* .PreviewCardPopup[data-ending-style] {} */
+/* .PreviewCardPopup[data-align] {} */
+/* .PreviewCardPopup[data-instant] {} */
+/* .PreviewCardPopup[data-open] {} */
+/* .PreviewCardPopup[data-side] {} */
+
+/* .PreviewCardArrow {} */
+/* .PreviewCardArrow[data-align] {} */
+/* .PreviewCardArrow[data-open] {} */
+/* .PreviewCardArrow[data-side] {} */
+/* .PreviewCardArrow[data-uncentered] {} */
+
+/* .PreviewCardBackdrop {} */
+/* .PreviewCardBackdrop[data-starting-style] {} */
+/* .PreviewCardBackdrop[data-ending-style] {} */
+/* .PreviewCardBackdrop[data-open] {} */
+
+/* .PreviewCardViewport {
+  --popup-width: ;
+  --popup-height: ;
+} */
+/* .PreviewCardViewport[data-activation-direction] {} */
+/* .PreviewCardViewport[data-instant] {} */
+/* .PreviewCardViewport[data-transitioning] {} */
+
+/* .ProgressRoot {} */
+/* .ProgressRoot[data-status] {} */
+
+.ProgressTrack {
+  width: 12rem;
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--muted);
+}
+/* .ProgressTrack[data-status] {} */
+
+.ProgressIndicator {
+  height: 100%;
+  background: currentColor;
+}
+/* .ProgressIndicator[data-status] {} */
+
+/* .ProgressValue {} */
+/* .ProgressValue[data-status] {} */
+
+/* .ProgressLabel {} */
+/* .ProgressLabel[data-status] {} */
+
+.RadioRoot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-size);
+  height: var(--control-size);
+  margin-inline-end: 0.375rem;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  vertical-align: middle;
+}
+/* .RadioRoot[data-checked] {} */
+/* .RadioRoot[data-unchecked] {} */
+/* .RadioRoot[data-disabled] {} */
+/* .RadioRoot[data-readonly] {} */
+/* .RadioRoot[data-required] {} */
+/* .RadioRoot[data-valid] {} */
+/* .RadioRoot[data-invalid] {} */
+/* .RadioRoot[data-dirty] {} */
+/* .RadioRoot[data-touched] {} */
+/* .RadioRoot[data-filled] {} */
+/* .RadioRoot[data-focused] {} */
+
+.RadioIndicator {
+  display: block;
+  width: 50%;
+  height: 50%;
+  border-radius: 50%;
+  background: currentColor;
+}
+/* .RadioIndicator[data-checked] {} */
+/* .RadioIndicator[data-unchecked] {} */
+/* .RadioIndicator[data-starting-style] {} */
+/* .RadioIndicator[data-ending-style] {} */
+
+.RadioGroup {
+  display: flex;
+  gap: 0.75rem;
+}
+/* .RadioGroup[data-disabled] {} */
+/* .RadioGroup[data-readonly] {} */
+/* .RadioGroup[data-required] {} */
+/* .RadioGroup[data-valid] {} */
+/* .RadioGroup[data-invalid] {} */
+/* .RadioGroup[data-dirty] {} */
+/* .RadioGroup[data-touched] {} */
+/* .RadioGroup[data-filled] {} */
+/* .RadioGroup[data-focused] {} */
+
+.ScrollAreaRoot {
+  /* --scroll-area-corner-height: ; */
+  /* --scroll-area-corner-width: ; */
+  position: relative;
+  width: 16rem;
+  height: 8rem;
+}
+/* .ScrollAreaRoot[data-corner-hidden] {} */
+/* .ScrollAreaRoot[data-has-overflow-x] {} */
+/* .ScrollAreaRoot[data-has-overflow-y] {} */
+/* .ScrollAreaRoot[data-overflow-x-end] {} */
+/* .ScrollAreaRoot[data-overflow-x-start] {} */
+/* .ScrollAreaRoot[data-overflow-y-end] {} */
+/* .ScrollAreaRoot[data-overflow-y-start] {} */
+/* .ScrollAreaRoot[data-scrolling] {} */
+
+.ScrollAreaViewport {
+  /* --scroll-area-overflow-x-start: ; */
+  /* --scroll-area-overflow-x-end: ; */
+  /* --scroll-area-overflow-y-start: ; */
+  /* --scroll-area-overflow-y-end: ; */
+  height: 100%;
+}
+/* .ScrollAreaViewport[data-corner-hidden] {} */
+/* .ScrollAreaViewport[data-has-overflow-x] {} */
+/* .ScrollAreaViewport[data-has-overflow-y] {} */
+/* .ScrollAreaViewport[data-overflow-x-end] {} */
+/* .ScrollAreaViewport[data-overflow-x-start] {} */
+/* .ScrollAreaViewport[data-overflow-y-end] {} */
+/* .ScrollAreaViewport[data-overflow-y-start] {} */
+/* .ScrollAreaViewport[data-scrolling] {} */
+
+.ScrollAreaScrollbar {
+  /* --scroll-area-thumb-height: ; */
+  /* --scroll-area-thumb-width: ; */
+  width: 0.375rem;
+}
+/* .ScrollAreaScrollbar[data-corner-hidden] {} */
+/* .ScrollAreaScrollbar[data-has-overflow-x] {} */
+/* .ScrollAreaScrollbar[data-has-overflow-y] {} */
+/* .ScrollAreaScrollbar[data-hovering] {} */
+/* .ScrollAreaScrollbar[data-orientation] {} */
+/* .ScrollAreaScrollbar[data-overflow-x-end] {} */
+/* .ScrollAreaScrollbar[data-overflow-x-start] {} */
+/* .ScrollAreaScrollbar[data-overflow-y-end] {} */
+/* .ScrollAreaScrollbar[data-overflow-y-start] {} */
+/* .ScrollAreaScrollbar[data-scrolling] {} */
+
+.ScrollAreaContent {
+  padding-inline-end: 0.75rem;
+}
+/* .ScrollAreaContent[data-corner-hidden] {} */
+/* .ScrollAreaContent[data-has-overflow-x] {} */
+/* .ScrollAreaContent[data-has-overflow-y] {} */
+/* .ScrollAreaContent[data-overflow-x-end] {} */
+/* .ScrollAreaContent[data-overflow-x-start] {} */
+/* .ScrollAreaContent[data-overflow-y-end] {} */
+/* .ScrollAreaContent[data-overflow-y-start] {} */
+/* .ScrollAreaContent[data-scrolling] {} */
+
+.ScrollAreaThumb {
+  width: 100%;
+  border-radius: var(--radius);
+  background: var(--border);
+}
+/* .ScrollAreaThumb[data-orientation] {} */
+
+/* .ScrollAreaCorner {} */
+
+/* .SelectLabel {} */
+/* .SelectLabel[data-disabled] {} */
+/* .SelectLabel[data-valid] {} */
+/* .SelectLabel[data-invalid] {} */
+/* .SelectLabel[data-dirty] {} */
+/* .SelectLabel[data-touched] {} */
+/* .SelectLabel[data-filled] {} */
+/* .SelectLabel[data-focused] {} */
+
+.SelectTrigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+/* .SelectTrigger[data-disabled] {} */
+/* .SelectTrigger[data-readonly] {} */
+/* .SelectTrigger[data-valid] {} */
+/* .SelectTrigger[data-invalid] {} */
+/* .SelectTrigger[data-dirty] {} */
+/* .SelectTrigger[data-touched] {} */
+/* .SelectTrigger[data-filled] {} */
+/* .SelectTrigger[data-focused] {} */
+/* .SelectTrigger[data-open] {} */
+/* .SelectTrigger[data-placeholder] {} */
+/* .SelectTrigger[data-popup-side] {} */
+/* .SelectTrigger[data-value] {} */
+
+/* .SelectValue {} */
+/* .SelectValue[data-placeholder] {} */
+/* .SelectValue[data-value] {} */
+
+/* .SelectIcon {} */
+/* .SelectIcon[data-open] {} */
+
+/* .SelectPortal {} */
+
+/* .SelectBackdrop {} */
+/* .SelectBackdrop[data-starting-style] {} */
+/* .SelectBackdrop[data-ending-style] {} */
+/* .SelectBackdrop[data-open] {} */
+
+/* .SelectPositioner {
+  --available-width: ;
+  --available-height: ;
+  --anchor-width: ;
+  --anchor-height: ;
+  --transform-origin: ;
+} */
+/* .SelectPositioner[data-align] {} */
+/* .SelectPositioner[data-anchor-hidden] {} */
+/* .SelectPositioner[data-open] {} */
+/* .SelectPositioner[data-side] {} */
+
+.SelectPopup {
+  padding: 0.5rem;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  backdrop-filter: var(--surface-blur);
+  color: var(--surface-text);
+}
+/* .SelectPopup[data-starting-style] {} */
+/* .SelectPopup[data-ending-style] {} */
+/* .SelectPopup[data-align] {} */
+/* .SelectPopup[data-open] {} */
+/* .SelectPopup[data-side] {} */
+
+/* .SelectList {} */
+
+.SelectItem {
+  /* the check keeps its column whether or not it shows, so item texts line up */
+  display: grid;
+  grid-template-columns: 1rem 1fr;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius);
+  cursor: default;
+  user-select: none;
+}
+/* .SelectItem[data-disabled] {} */
+.SelectItem[data-highlighted] {
+  background: var(--muted);
+}
+/* .SelectItem[data-selected] {} */
+
+.SelectItemIndicator {
+  grid-column: 1;
+}
+/* .SelectItemIndicator[data-starting-style] {} */
+/* .SelectItemIndicator[data-ending-style] {} */
+/* .SelectItemIndicator[data-selected] {} */
+
+.SelectItemText {
+  grid-column: 2;
+}
+
+/* .SelectArrow {} */
+/* .SelectArrow[data-align] {} */
+/* .SelectArrow[data-open] {} */
+/* .SelectArrow[data-side] {} */
+/* .SelectArrow[data-uncentered] {} */
+
+/* .SelectScrollDownArrow {} */
+
+/* .SelectScrollUpArrow {} */
+
+/* .SelectGroup {} */
+
+/* .SelectGroupLabel {} */
+
+/* .SelectSeparator {} */
+/* .SelectSeparator[data-orientation] {} */
+
+.Separator {
+  height: 1px;
+  margin-block: 0.5rem;
+  background: var(--border);
+}
+/* .Separator[data-orientation] {} */
+.Separator[data-orientation='vertical'] {
+  width: 1px;
+  height: auto;
+  align-self: stretch;
+}
+
+/* .SliderRoot {} */
+/* .SliderRoot[data-disabled] {} */
+/* .SliderRoot[data-valid] {} */
+/* .SliderRoot[data-invalid] {} */
+/* .SliderRoot[data-dirty] {} */
+/* .SliderRoot[data-touched] {} */
+/* .SliderRoot[data-filled] {} */
+/* .SliderRoot[data-focused] {} */
+/* .SliderRoot[data-active-thumb-index] {} */
+/* .SliderRoot[data-dragging] {} */
+/* .SliderRoot[data-max] {} */
+/* .SliderRoot[data-min] {} */
+/* .SliderRoot[data-min-steps-between-values] {} */
+/* .SliderRoot[data-orientation] {} */
+/* .SliderRoot[data-step] {} */
+/* .SliderRoot[data-values] {} */
+
+/* .SliderLabel {} */
+/* .SliderLabel[data-disabled] {} */
+/* .SliderLabel[data-valid] {} */
+/* .SliderLabel[data-invalid] {} */
+/* .SliderLabel[data-dirty] {} */
+/* .SliderLabel[data-touched] {} */
+/* .SliderLabel[data-filled] {} */
+/* .SliderLabel[data-focused] {} */
+/* .SliderLabel[data-active-thumb-index] {} */
+/* .SliderLabel[data-dragging] {} */
+/* .SliderLabel[data-max] {} */
+/* .SliderLabel[data-min] {} */
+/* .SliderLabel[data-min-steps-between-values] {} */
+/* .SliderLabel[data-orientation] {} */
+/* .SliderLabel[data-step] {} */
+/* .SliderLabel[data-values] {} */
+
+/* .SliderValue {} */
+/* .SliderValue[data-disabled] {} */
+/* .SliderValue[data-valid] {} */
+/* .SliderValue[data-invalid] {} */
+/* .SliderValue[data-dirty] {} */
+/* .SliderValue[data-touched] {} */
+/* .SliderValue[data-filled] {} */
+/* .SliderValue[data-focused] {} */
+/* .SliderValue[data-active-thumb-index] {} */
+/* .SliderValue[data-dragging] {} */
+/* .SliderValue[data-max] {} */
+/* .SliderValue[data-min] {} */
+/* .SliderValue[data-min-steps-between-values] {} */
+/* .SliderValue[data-orientation] {} */
+/* .SliderValue[data-step] {} */
+/* .SliderValue[data-values] {} */
+
+.SliderControl {
+  width: 12rem;
+  padding-block: 0.5rem;
+}
+/* .SliderControl[data-disabled] {} */
+/* .SliderControl[data-valid] {} */
+/* .SliderControl[data-invalid] {} */
+/* .SliderControl[data-dirty] {} */
+/* .SliderControl[data-touched] {} */
+/* .SliderControl[data-filled] {} */
+/* .SliderControl[data-focused] {} */
+/* .SliderControl[data-active-thumb-index] {} */
+/* .SliderControl[data-dragging] {} */
+/* .SliderControl[data-max] {} */
+/* .SliderControl[data-min] {} */
+/* .SliderControl[data-min-steps-between-values] {} */
+/* .SliderControl[data-orientation] {} */
+/* .SliderControl[data-step] {} */
+/* .SliderControl[data-values] {} */
+
+.SliderTrack {
+  position: relative;
+  height: 0.25rem;
+  border-radius: var(--radius);
+  background: var(--muted);
+}
+/* .SliderTrack[data-disabled] {} */
+/* .SliderTrack[data-valid] {} */
+/* .SliderTrack[data-invalid] {} */
+/* .SliderTrack[data-dirty] {} */
+/* .SliderTrack[data-touched] {} */
+/* .SliderTrack[data-filled] {} */
+/* .SliderTrack[data-focused] {} */
+/* .SliderTrack[data-active-thumb-index] {} */
+/* .SliderTrack[data-dragging] {} */
+/* .SliderTrack[data-max] {} */
+/* .SliderTrack[data-min] {} */
+/* .SliderTrack[data-min-steps-between-values] {} */
+/* .SliderTrack[data-orientation] {} */
+/* .SliderTrack[data-step] {} */
+/* .SliderTrack[data-values] {} */
+
+.SliderThumb {
+  width: var(--control-size);
+  height: var(--control-size);
+  border-radius: 50%;
+  background: currentColor;
+}
+/* .SliderThumb[data-disabled] {} */
+/* .SliderThumb[data-valid] {} */
+/* .SliderThumb[data-invalid] {} */
+/* .SliderThumb[data-dirty] {} */
+/* .SliderThumb[data-touched] {} */
+/* .SliderThumb[data-filled] {} */
+/* .SliderThumb[data-focused] {} */
+/* .SliderThumb[data-active-thumb-index] {} */
+/* .SliderThumb[data-dragging] {} */
+/* .SliderThumb[data-max] {} */
+/* .SliderThumb[data-min] {} */
+/* .SliderThumb[data-min-steps-between-values] {} */
+/* .SliderThumb[data-orientation] {} */
+/* .SliderThumb[data-step] {} */
+/* .SliderThumb[data-values] {} */
+
+.SliderIndicator {
+  height: 100%;
+  border-radius: inherit;
+  background: currentColor;
+}
+/* .SliderIndicator[data-disabled] {} */
+/* .SliderIndicator[data-valid] {} */
+/* .SliderIndicator[data-invalid] {} */
+/* .SliderIndicator[data-dirty] {} */
+/* .SliderIndicator[data-touched] {} */
+/* .SliderIndicator[data-filled] {} */
+/* .SliderIndicator[data-focused] {} */
+/* .SliderIndicator[data-active-thumb-index] {} */
+/* .SliderIndicator[data-dragging] {} */
+/* .SliderIndicator[data-max] {} */
+/* .SliderIndicator[data-min] {} */
+/* .SliderIndicator[data-min-steps-between-values] {} */
+/* .SliderIndicator[data-orientation] {} */
+/* .SliderIndicator[data-step] {} */
+/* .SliderIndicator[data-values] {} */
+
+.SwitchRoot {
+  display: inline-flex;
+  box-sizing: border-box;
+  width: calc(var(--control-size) * 2);
+  height: calc(var(--control-size) + 0.25rem);
+  margin-inline-end: 0.375rem;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.SwitchRoot[data-checked] {
+  justify-content: flex-end;
+  border-color: currentColor;
+  background: currentColor;
+}
+/* .SwitchRoot[data-unchecked] {} */
+/* .SwitchRoot[data-disabled] {} */
+/* .SwitchRoot[data-readonly] {} */
+/* .SwitchRoot[data-required] {} */
+/* .SwitchRoot[data-valid] {} */
+/* .SwitchRoot[data-invalid] {} */
+/* .SwitchRoot[data-dirty] {} */
+/* .SwitchRoot[data-touched] {} */
+/* .SwitchRoot[data-filled] {} */
+/* .SwitchRoot[data-focused] {} */
+
+.SwitchThumb {
+  height: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--border);
+}
+.SwitchThumb[data-checked] {
+  background: Canvas;
+}
+/* .SwitchThumb[data-unchecked] {} */
+/* .SwitchThumb[data-disabled] {} */
+/* .SwitchThumb[data-readonly] {} */
+/* .SwitchThumb[data-required] {} */
+/* .SwitchThumb[data-valid] {} */
+/* .SwitchThumb[data-invalid] {} */
+/* .SwitchThumb[data-dirty] {} */
+/* .SwitchThumb[data-touched] {} */
+/* .SwitchThumb[data-filled] {} */
+/* .SwitchThumb[data-focused] {} */
+
+/* .TabsRoot {} */
+/* .TabsRoot[data-orientation] {} */
+/* .TabsRoot[data-tab-activation-direction] {} */
+
+.TabsTab {
+  padding: 0.25rem 0.75rem;
+}
+/* .TabsTab[data-disabled] {} */
+.TabsTab[data-active] {
+  box-shadow: inset 0 -2px currentColor;
+}
+/* .TabsTab[data-orientation] {} */
+
+/* .TabsIndicator {
+  --active-tab-left: ;
+  --active-tab-right: ;
+  --active-tab-top: ;
+  --active-tab-bottom: ;
+  --active-tab-width: ;
+  --active-tab-height: ;
+} */
+/* .TabsIndicator[data-active-tab-position] {} */
+/* .TabsIndicator[data-active-tab-size] {} */
+/* .TabsIndicator[data-orientation] {} */
+/* .TabsIndicator[data-tab-activation-direction] {} */
+
+.TabsPanel {
+  padding-top: 0.5rem;
+}
+/* .TabsPanel[data-starting-style] {} */
+/* .TabsPanel[data-ending-style] {} */
+/* .TabsPanel[data-hidden] {} */
+/* .TabsPanel[data-orientation] {} */
+/* .TabsPanel[data-tab-activation-direction] {} */
+
+/* .TabsList {} */
+/* .TabsList[data-orientation] {} */
+/* .TabsList[data-tab-activation-direction] {} */
+
+.ToastViewport {
+  /* --toast-frontmost-height: ; */
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+/* .ToastViewport[data-expanded] {} */
+
+.ToastRoot {
+  /* --toast-index: ; */
+  /* --toast-offset-y: ; */
+  /* --toast-height: ; */
+  /* --toast-swipe-movement-x: ; */
+  /* --toast-swipe-movement-y: ; */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  min-width: 16rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  backdrop-filter: var(--surface-blur);
+  color: var(--surface-text);
+}
+/* .ToastRoot[data-starting-style] {} */
+/* .ToastRoot[data-ending-style] {} */
+/* .ToastRoot[data-expanded] {} */
+/* .ToastRoot[data-limited] {} */
+/* .ToastRoot[data-swipe-direction] {} */
+/* .ToastRoot[data-swiping] {} */
+/* .ToastRoot[data-type] {} */
+
+/* .ToastContent {} */
+/* .ToastContent[data-behind] {} */
+/* .ToastContent[data-expanded] {} */
+
+.ToastDescription {
+  flex-basis: 100%;
+  margin: 0 0 0.5rem;
+}
+/* .ToastDescription[data-type] {} */
+
+.ToastTitle {
+  flex-basis: 100%;
+  margin: 0;
+  font-weight: 600;
+}
+/* .ToastTitle[data-type] {} */
+
+.ToastClose {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+/* .ToastClose[data-type] {} */
+
+/* .ToastAction {} */
+/* .ToastAction[data-type] {} */
+
+/* .ToastPortal {} */
+
+/* .ToastPositioner {
+  --available-width: ;
+  --available-height: ;
+  --anchor-width: ;
+  --anchor-height: ;
+  --transform-origin: ;
+} */
+/* .ToastPositioner[data-align] {} */
+/* .ToastPositioner[data-anchor-hidden] {} */
+/* .ToastPositioner[data-side] {} */
+
+/* .ToastArrow {} */
+/* .ToastArrow[data-align] {} */
+/* .ToastArrow[data-side] {} */
+/* .ToastArrow[data-uncentered] {} */
+
+.Toggle {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+/* .Toggle[data-disabled] {} */
+.Toggle[data-pressed] {
+  box-shadow: inset 0 -2px currentColor;
+}
+
+.ToggleGroup {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+/* .ToggleGroup[data-disabled] {} */
+/* .ToggleGroup[data-multiple] {} */
+/* .ToggleGroup[data-orientation] {} */
+
+.ToolbarSeparator {
+  align-self: stretch;
+  width: 1px;
+  background: var(--border);
+}
+/* .ToolbarSeparator[data-orientation] {} */
+
+.ToolbarRoot {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+/* .ToolbarRoot[data-disabled] {} */
+/* .ToolbarRoot[data-orientation] {} */
+
+.ToolbarGroup {
+  display: flex;
+  gap: 0.25rem;
+}
+/* .ToolbarGroup[data-disabled] {} */
+/* .ToolbarGroup[data-orientation] {} */
+
+.ToolbarButton {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+/* .ToolbarButton[data-disabled] {} */
+/* .ToolbarButton[data-focusable] {} */
+/* .ToolbarButton[data-orientation] {} */
+
+/* .ToolbarLink {} */
+/* .ToolbarLink[data-orientation] {} */
+
+.ToolbarInput {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+/* .ToolbarInput[data-disabled] {} */
+/* .ToolbarInput[data-focusable] {} */
+/* .ToolbarInput[data-orientation] {} */
+
+.TooltipTrigger {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+/* .TooltipTrigger[data-open] {} */
+
+/* .TooltipPortal {} */
+
+/* .TooltipPositioner {
+  --available-width: ;
+  --available-height: ;
+  --anchor-width: ;
+  --anchor-height: ;
+  --transform-origin: ;
+} */
+/* .TooltipPositioner[data-align] {} */
+/* .TooltipPositioner[data-anchor-hidden] {} */
+/* .TooltipPositioner[data-instant] {} */
+/* .TooltipPositioner[data-open] {} */
+/* .TooltipPositioner[data-side] {} */
+
+.TooltipPopup {
+  padding: 0.5rem;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  backdrop-filter: var(--surface-blur);
+  color: var(--surface-text);
+}
+/* .TooltipPopup[data-starting-style] {} */
+/* .TooltipPopup[data-ending-style] {} */
+/* .TooltipPopup[data-align] {} */
+/* .TooltipPopup[data-instant] {} */
+/* .TooltipPopup[data-open] {} */
+/* .TooltipPopup[data-side] {} */
+
+/* .TooltipArrow {} */
+/* .TooltipArrow[data-align] {} */
+/* .TooltipArrow[data-instant] {} */
+/* .TooltipArrow[data-open] {} */
+/* .TooltipArrow[data-side] {} */
+/* .TooltipArrow[data-uncentered] {} */
+
+/* .TooltipViewport {
+  --popup-width: ;
+  --popup-height: ;
+} */
+/* .TooltipViewport[data-activation-direction] {} */
+/* .TooltipViewport[data-instant] {} */
+/* .TooltipViewport[data-transitioning] {} */

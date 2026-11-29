@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <link
+      rel="icon"
+      href="data:,"
+    />
+    <title>Practic Persist</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, sans-serif;
+      }
+      body {
+        max-width: 40rem;
+        margin: 4rem auto;
+        padding: 0 1rem;
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- plain links, no app: the examples are built from @practic/bui, which depends on this package, so they run in
+         bui's demo instead. Its address comes from VITE_PRACTIC_BUI_SITE: .env.development for the dev server, the
+         hosting's environment for a deployed site -->
+    <h1>Practic Persist</h1>
+    <p>Persisted React state, kept in localStorage or IndexedDB.</p>
+    <ul>
+      <li><a href="./docs/">API documentation</a></li>
+      <li><a href="%VITE_PRACTIC_BUI_SITE%#/persist">The examples, in @practic/bui's demo</a></li>
+    </ul>
+  </body>
+</html>

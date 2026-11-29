@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "declaration": true,
+    "declarationMap": true,
+    "emitDeclarationOnly": true,
+    "noEmit": false,
+    "outDir": "./dist",
+    "rootDir": "./src"
+  },
+  "include": [
+    "src/components/force-graph/**/*.ts",
+    "src/components/force-graph/**/*.tsx",
+    "src/components/progress/**/*.ts",
+    "src/components/progress/**/*.tsx",
+    "src/layout/**/*.ts",
+    "src/lib/**/*.ts",
+    "src/types/**/*.d.ts"
+  ],
+  "exclude": ["dist", "node_modules"]
+}

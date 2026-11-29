@@ -1,0 +1,156 @@
+{
+  "name": "@practic/passkey",
+  "description": "Authentication with WebAuthn and passkeys",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "Felipe Penno",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fpenno/practic-components.git",
+    "directory": "packages/passkey"
+  },
+  "homepage": "https://coolmantis.app/practic/passkey",
+  "bugs": {
+    "url": "https://github.com/fpenno/practic-components/issues"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/components/passkey/index.d.ts",
+      "import": "./dist/passkey.js"
+    },
+    "./adapters/fetch": {
+      "types": "./dist/adapters/fetch.d.ts",
+      "import": "./dist/adapters/fetch.js"
+    },
+    "./adapters/node": {
+      "types": "./dist/adapters/node.d.ts",
+      "import": "./dist/adapters/node.js"
+    },
+    "./channels": {
+      "types": "./dist/channels/index.d.ts",
+      "import": "./dist/channels/index.js"
+    },
+    "./channels/console": {
+      "types": "./dist/channels/console.d.ts",
+      "import": "./dist/channels/console.js"
+    },
+    "./channels/outbox": {
+      "types": "./dist/channels/outbox.d.ts",
+      "import": "./dist/channels/outbox.js"
+    },
+    "./demo": {
+      "types": "./dist/components/demo/index.d.ts",
+      "import": "./dist/demo.js"
+    },
+    "./limiters": {
+      "types": "./dist/limiters/index.d.ts",
+      "import": "./dist/limiters/index.js"
+    },
+    "./limiters/memory": {
+      "types": "./dist/limiters/memory.d.ts",
+      "import": "./dist/limiters/memory.js"
+    },
+    "./limiters/storage": {
+      "types": "./dist/limiters/storage.d.ts",
+      "import": "./dist/limiters/storage.js"
+    },
+    "./package.json": "./package.json",
+    "./protocol": {
+      "types": "./dist/protocol/index.d.ts",
+      "import": "./dist/protocol/index.js"
+    },
+    "./server": {
+      "types": "./dist/server/index.d.ts",
+      "import": "./dist/server/index.js"
+    },
+    "./storage": {
+      "types": "./dist/storage/index.d.ts",
+      "import": "./dist/storage/index.js"
+    },
+    "./storage/contract": {
+      "types": "./dist/storage/contract.d.ts",
+      "import": "./dist/storage/contract.js"
+    },
+    "./storage/filesystem": {
+      "types": "./dist/storage/filesystem.d.ts",
+      "import": "./dist/storage/filesystem.js"
+    },
+    "./storage/json-document": {
+      "types": "./dist/storage/json-document.d.ts",
+      "import": "./dist/storage/json-document.js"
+    },
+    "./storage/memory": {
+      "types": "./dist/storage/memory.d.ts",
+      "import": "./dist/storage/memory.js"
+    },
+    "./translations": {
+      "types": "./dist/translations/index.d.ts",
+      "import": "./dist/translations/index.js"
+    },
+    "./ui": {
+      "types": "./dist/components/passkey-ui/index.d.ts",
+      "import": "./dist/ui.js"
+    }
+  },
+  "scripts": {
+    "dev": "bun --watch dev.ts",
+    "build": "bun run build.ts",
+    "build:docs": "typedoc",
+    "build:site": "vite build",
+    "check-types": "tsc --noEmit",
+    "view:docs": "vite preview --outDir ../docs",
+    "view:site": "vite preview",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "prepack": "bun run build",
+    "test": "bun test src",
+    "check:browser:1": "bun ../../tools/browser-verification/scripts/checks-run.ts",
+    "check:browser:demos": "HOSTS=demos bun ../../tools/browser-verification/scripts/checks-run.ts",
+    "check:docs": "typedoc --treatWarningsAsErrors",
+    "check:release": "RELEASE_BUILT=1 bun ../../tools/verify-release/scripts/release.ts"
+  },
+  "dependencies": {
+    "@passwordless-id/webauthn": "^2.4.1",
+    "@practic/persist": "workspace:^",
+    "zod": "catalog:"
+  },
+  "peerDependencies": {
+    "@practic/bui": "workspace:^",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@practic/bui": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@eslint-react/eslint-plugin": "catalog:",
+    "@eslint/js": "catalog:",
+    "@practic/bui": "workspace:*",
+    "@tailwindcss/vite": "catalog:",
+    "@types/bun": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "eslint": "catalog:",
+    "eslint-plugin-react-hooks": "catalog:",
+    "fast-check": "catalog:",
+    "jiti": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "tailwindcss": "catalog:",
+    "typedoc": "catalog:",
+    "typescript": "catalog:",
+    "typescript-eslint": "catalog:",
+    "unplugin-dts": "catalog:",
+    "vite": "catalog:"
+  }
+}

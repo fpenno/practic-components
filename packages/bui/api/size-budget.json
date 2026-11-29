@@ -1,0 +1,10 @@
+{
+  "index": 18432,
+  "app": 31744,
+  "lib": 133120,
+  "persist": 1024,
+  "showcase": 250880,
+  "tailwind": 6144,
+  "widgets": 114688,
+  "widgets-css": 126976
+}

@@ -1,0 +1,28 @@
+{
+  "state": {
+    "values": {
+      "loaded": {
+        "$persistFormat": 1,
+        "value": {
+          "rounded": { "css": ":root {\n  --radius: 0.75rem;\n}\n", "revision": 2 },
+          "brand": { "css": ".Button {\n  color: red;\n}\n", "revision": 1 }
+        }
+      },
+      "themeName": { "$persistFormat": 1, "value": "rounded" },
+      "edits": {
+        "$persistFormat": 1,
+        "value": {
+          ":root": { "--radius": "0.5rem", "--accent": null },
+          ".Button:hover": null,
+          ".AccordionItem": { "border-bottom": "1px solid currentColor" }
+        }
+      },
+      "valueKinds": {
+        "$persistFormat": 1,
+        "value": { ":root": { "--radius": "length", "--accent": "color" }, ".Button": { "transition": "transition" } }
+      },
+      "widget": { "$persistFormat": 1, "value": "accordion" }
+    }
+  },
+  "version": 0
+}

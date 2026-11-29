@@ -1,0 +1,11 @@
+// the hooks, the client and the types, which need no @practic/bui; the components built from it are `@practic/passkey/ui`
+export { deviceForget, devicePasskeys, deviceRemember, deviceStorageKey, type DevicePasskey } from './device-passkeys'
+export { usePasskeyContinue, type UsePasskeyContinueOptions } from './use-passkey-continue'
+export { usePasskeyCreate, type PasskeyCodeSent, type PasskeyCreateStep, type UsePasskeyCreateOptions } from './use-passkey-create'
+export { usePasskeyList, type UsePasskeyListOptions } from './use-passkey-list'
+export { usePasskeyProfile, type UsePasskeyProfileOptions } from './use-passkey-profile'
+export { usePasskeySession, type PasskeySessionState } from './use-passkey-session'
+export type { PasskeyLabels } from '@/lib/passkey-labels'
+export { PasskeyClientError, passkeyClient, passkeyErrorMessage, type PasskeyClient, type PasskeyClientOptions } from '@/lib/passkey-client'
+export type { PasskeyErrorCode, PasskeyOutboxMessage, PasskeyResponses, PasskeySessionInfo } from '@/protocol/actions'
+export type { PasskeyAccessEntry, PasskeyAccount, PasskeySettings, PasskeySignup, PasskeySummary } from '@/protocol/records'
